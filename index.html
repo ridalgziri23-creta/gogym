@@ -947,9 +947,6 @@
     };
 
 const languageSelect = document.getElementById("languageSelect");
-
-function changeLanguage(language) {
-  
 function changeLanguage(language) {
   const selected = translations[language] ? language : "ar";
   const words = translations[selected];
@@ -962,6 +959,7 @@ function changeLanguage(language) {
 
   document.querySelectorAll("[data-i18n]").forEach(element => {
     const key = element.getAttribute("data-i18n");
+
     if (words[key] !== undefined) {
       element.innerHTML = words[key];
     }
@@ -969,6 +967,7 @@ function changeLanguage(language) {
 
   document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
     const key = element.getAttribute("data-i18n-placeholder");
+
     if (words[key] !== undefined) {
       element.placeholder = words[key];
     }
@@ -985,28 +984,11 @@ function changeLanguage(language) {
   }
 }
 
-    }
+if (languageSelect) {
+  languageSelect.addEventListener("change", function () {
+    changeLanguage(this.value);
   });
-
-  document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
-    const key = element.getAttribute("data-i18n-placeholder");
-
-    if (words[key] !== undefined) {
-      element.placeholder = words[key];
-    }
-  });
-
-  languageSelect.value = selected;
-  localStorage.setItem("gogym-language", selected);
-
-  if (typeof loadGoGymBlog === "function") {
-    loadGoGymBlog();
-  }
 }
-
-languageSelect.addEventListener("change", function () {
-  changeLanguage(this.value);
-});
 
     // Mobile menu
     const menuToggle = document.getElementById("menuToggle");
