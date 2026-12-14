@@ -933,20 +933,15 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-  const supabase = window.supabase.createClient(
+  const gogymClient = window.supabase.createClient(
   const SUPABASE_URL = "https://lwgvoecnrbhidixcjwpw.supabase.co";
 
   const SUPABASE_ANON_KEY = "sb_publishable_lcA3OP4aUGGIl1Gu6h4NKQ_XMwKQG-h";
 
-  const gogymClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_ANON_KEY
-  );
-
   async function testSupabaseConnection() {
-    const { data, error } = await gogymClient
-      .from("test_connection")
-      .select("*");
+   const { data, error } = await gogymClient
+  .from('test_connection')
+  .select('*');
 
     if (error) {
       console.error("Connection error:", error);
