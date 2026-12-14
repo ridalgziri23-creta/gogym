@@ -1035,6 +1035,226 @@
     SUPABASE_ANON_KEY
   );
 
+// GO GYM BLOG SYSTEM
+
+const blogTranslations = {
+  ar: {
+    title: "أحدث المقالات",
+    description: "اكتشف نصائح الرياضة والتغذية والصحة.",
+    all: "جميع المقالات",
+    loading: "جاري تحميل المقالات...",
+    empty: "لا توجد مقالات منشورة حالياً.",
+    error: "تعذر تحميل المقالات."
+  },
+  fr: {
+    title: "Derniers articles",
+    description: "Découvrez nos conseils sport, nutrition et santé.",
+    all: "Tous les articles",
+    loading: "Chargement des articles...",
+    empty: "Aucun article publié pour le moment.",
+    error: "Impossible de charger les articles."
+  },
+  en: {
+    title: "Latest Articles",
+    description: "Discover fitness, nutrition and health tips.",
+    all: "All articles",
+    loading: "Loading articles...",
+    empty: "No articles published yet.",
+    error: "Could not load articles."
+  }
+};
+
+let blogPosts = [];
+let blogCategories = [];
+let selectedCategory = null;
+
+function getBlogLanguage() {
+  const lang = localStorage.getItem("gogym-language") || "ar";
+  return ["ar", "fr", "en"].includes(lang) ? lang : "ar";
+}
+
+function createBlogElement(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+function renderBlogCategories() {
+  const lang = getBlogLanguage();
+  const t = blogTranslations[lang];
+  const container = document.getElementById("blogCategories");
+
+  if (!container) return;
+
+  container.replaceChildren();
+
+  const allButton = createBlogElement(
+    "button", "blog-category", t.all
+  );
+
+  allButton.type = "button";
+  allButton.classList.toggle(selectedCategory === null, true);
+  allButton.addEventListener("click", () => {
+    selectedCategory = null;
+    renderBlogCategories();
+    renderBlogPosts();
+  });
+
+  container.appendChild(allButton);
+
+  blogCategories.forEach(category => {
+    const name = category["name_" + lang];
+
+    const button = createBlogElement(
+      "button", "blog-category", name
+    );
+
+    button.type = "button";
+    button.classList.toggle(
+      "active",
+      selectedCategory === category.id
+    );
+
+    button.addEventListener("click", () => {
+      selectedCategory = category.id;
+      renderBlogCategories();
+      renderBlogPosts();
+    });
+
+    container.appendChild(button);
+  });
+}
+
+function renderBlogPosts() {
+  const lang = getBlogLanguage();
+  const t = blogTranslations[lang];
+
+  const grid = document.getElementById("postsGrid");
+  const message = document.getElementById("postsMessage");
+
+  if (!grid) return;
+
+  grid.replaceChildren();
+  if (message) message.textContent = "";
+
+  const filteredPosts = blogPosts.filter(post =>
+    selectedCategory === null ||
+    post.category_id === selectedCategory
+  );
+
+  if (filteredPosts.length === 0) {
+    grid.appendChild(
+      createBlogElement("p", "", t.empty)
+    );
+    return;
+  }
+
+  filteredPosts.forEach(post => {
+    const card = createBlogElement("article", "post-card");
+
+    if (post.featured_image_url) {
+      try {
+        const imageUrl = new URL(post.featured_image_url);
+
+        if (["https:", "http:"].includes(imageUrl.protocol)) {
+          const img = document.createElement("img");
+          img.src = imageUrl.href;
+          img.alt = post["title_" + lang] || "GoGym article";
+          img.loading = "lazy";
+          card.appendChild(img);
+        }
+      } catch (_) {}
+    }
+
+    const content = createBlogElement(
+      "div", "post-card-content"
+    );
+
+    const category = blogCategories.find(
+      item => item.id === post.category_id
+    );
+
+    if (category) {
+      content.appendChild(
+        createBlogElement(
+          "small",
+          "",
+          category["name_" + lang]
+        )
+      );
+    }
+
+    content.appendChild(
+      createBlogElement(
+        "h3",
+        "",
+        post["title_" + lang] || ""
+      )
+    );
+
+    content.appendChild(
+      createBlogElement(
+        "p",
+        "",
+        post["excerpt_" + lang] || ""
+      )
+    );
+
+    card.appendChild(content);
+    grid.appendChild(card);
+  });
+}
+
+async function loadGoGymBlog() {
+  const lang = getBlogLanguage();
+  const t = blogTranslations[lang];
+
+  const grid = document.getElementById("postsGrid");
+
+  if (!grid || typeof gogymClient === "undefined") return;
+
+  grid.textContent = t.loading;
+
+  const [categoriesResult, postsResult] = await Promise.all([
+    gogymClient
+      .from("categories")
+      .select("*")
+      .eq("is_active", true)
+      .order("id"),
+
+    gogymClient
+      .from("posts")
+      .select("*")
+      .eq("status", "published")
+      .order("published_at", { ascending: false })
+  ]);
+
+  if (categoriesResult.error || postsResult.error) {
+    console.error(
+      "GoGym blog error:",
+      categoriesResult.error || postsResult.error
+    );
+    grid.textContent = t.error;
+    return;
+  }
+
+  blogCategories = categoriesResult.data || [];
+  blogPosts = postsResult.data || [];
+
+  const title = document.getElementById("articlesTitle");
+  const description = document.getElementById("articlesDescription");
+
+  if (title) title.textContent = t.title;
+  if (description) description.textContent = t.description;
+
+  renderBlogCategories();
+  renderBlogPosts();
+}
+
+// Start the blog
+loadGoGymBlog();
+
   async function testSupabaseConnection() {
     const { data, error } = await gogymClient
       .from("test_connection")
