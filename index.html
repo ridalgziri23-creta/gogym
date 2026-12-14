@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GoGym - Transformez votre corps, dépassez vos limites.">
+  <title>GoGym | Fitness Club</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #101010;
+      color: white;
+      line-height: 1.6;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 8%;
+      background: #080808;
+    }
+    .logo { font-size: 28px; font-weight: 900; }
+    .logo span { color: #ff6b00; }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 22px;
+    }
+    nav a:hover { color: #ff6b00; }
+    .hero {
+      min-height: 75vh;
+      display: flex;
+      align-items: center;
+      padding: 70px 8%;
+      background: linear-gradient(90deg, #101010 20%, #101010aa),
+      url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600') center/cover;
+    }
+    .hero-content { max-width: 650px; }
+    .hero h1 { font-size: clamp(42px, 7vw, 76px); line-height: 1.1; }
+    .hero h1 span { color: #ff6b00; }
+    .hero p { margin: 22px 0; color: #ccc; font-size: 18px; }
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      background: #ff6b00;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+    }
+    section { padding: 75px 8%; text-align: center; }
+    h2 { font-size: 36px; margin-bottom: 30px; }
+    h2 span { color: #ff6b00; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      padding: 35px 22px;
+      background: #1d1d1d;
+      border-bottom: 3px solid #ff6b00;
+      border-radius: 8px;
+    }
+    .card h3 { color: #ff6b00; margin-bottom: 12px; }
+    footer {
+      padding: 25px;
+      background: #080808;
+      text-align: center;
+      color: #aaa;
+    }
+    @media(max-width: 600px) {
+      header { flex-direction: column; gap: 15px; }
+      nav a { margin: 0 7px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">GO<span>GYM</span></div>
+    <nav>
+      <a href="#home">Accueil</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero" id="home">
+      <div class="hero-content">
+        <h1>YOUR BODY.<br><span>YOUR POWER.</span></h1>
+        <p>Repoussez vos limites et construisez la meilleure version de vous-même avec GoGym.</p>
+        <a href="#services" class="btn">Découvrir nos services</a>
+      </div>
+    </div>
+
+    <section id="services">
+      <h2>Nos <span>Services</span></h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Musculation</h3>
+          <p>Développez votre force et votre endurance.</p>
+        </div>
+        <div class="card">
+          <h3>Cardio</h3>
+          <p>Améliorez votre condition physique.</p>
+        </div>
+        <div class="card">
+          <h3>Coaching</h3>
+          <p>Un accompagnement adapté à vos objectifs.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Rejoignez <span>GoGym</span></h2>
+      <p>Votre transformation commence aujourd'hui.</p>
+      <br>
+      <a class="btn" href="mailto:contact@gogym.com">Contactez-nous</a>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 GoGym. Tous droits réservés.
+  </footer>
+</body>
+</html>
