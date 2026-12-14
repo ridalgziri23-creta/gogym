@@ -943,5 +943,21 @@
   );
 </script>
 
+<script>
+  async function testSupabaseConnection() {
+    const { data, error } = await supabase
+      .from('test_connection')
+      .select('*');
+
+    if (error) {
+      console.log("Supabase error:", error.message);
+    } else {
+      console.log("Supabase connected successfully!", data);
+    }
+  }
+
+  testSupabaseConnection();
+</script>
+
 </body>
 </html>
