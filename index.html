@@ -929,19 +929,17 @@
     const savedLanguage = localStorage.getItem("gogym-language") || "ar";
     changeLanguage(savedLanguage);
   </script>
-
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
   const SUPABASE_URL = "https://lwgvoecnrbhidixcjwpw.supabase.co";
 
-const SUPABASE_ANON_KEY = "sb_publishable_lcA3OP4aUGGIl1Gu6h4NKQ_XMwKQG-h";
+  const SUPABASE_ANON_KEY = "sb_publishable_lcA3OP4aUGGIl1Gu6h4NKQ_XMwKQG-h";
 
-const gogymClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY
-);
+  const gogymClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+  );
 
   async function testSupabaseConnection() {
     const { data, error } = await gogymClient
@@ -949,7 +947,7 @@ const gogymClient = window.supabase.createClient(
       .select("*");
 
     if (error) {
-      console.error("Supabase error:", error.message);
+      console.error(error.message);
     } else {
       console.log("GoGym connected successfully!", data);
     }
