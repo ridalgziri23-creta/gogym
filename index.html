@@ -946,43 +946,45 @@
       }
     };
 
-    const languageSelect = document.getElementById("languageSelect");
+const languageSelect = document.getElementById("languageSelect");
 
-    function changeLanguage(language) if (typeof loadGoGymBlog === "function") {
-  loadGoGymBlog();
-} {
-      const selected = translations[language] ? language : "ar";
-      const words = translations[selected];
+function changeLanguage(language) {
+  const selected = translations[language] ? language : "ar";
+  const words = translations[selected];
 
-      document.documentElement.lang = selected;
-      document.documentElement.dir = selected === "ar" ? "rtl" : "ltr";
+  document.documentElement.lang = selected;
+  document.documentElement.dir = selected === "ar" ? "rtl" : "ltr";
 
-      document.body.classList.remove("ar", "fr", "en");
-      document.body.classList.add(selected);
+  document.body.classList.remove("ar", "fr", "en");
+  document.body.classList.add(selected);
 
-      document.querySelectorAll("[data-i18n]").forEach(element => {
-        const key = element.getAttribute("data-i18n");
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.getAttribute("data-i18n");
 
-        if (words[key] !== undefined) {
-          element.innerHTML = words[key];
-        }
-      });
-
-      document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
-        const key = element.getAttribute("data-i18n-placeholder");
-
-        if (words[key] !== undefined) {
-          element.placeholder = words[key];
-        }
-      });
-
-      languageSelect.value = selected;
-      localStorage.setItem("gogym-language", selected);
+    if (words[key] !== undefined) {
+      element.innerHTML = words[key];
     }
+  });
 
-    languageSelect.addEventListener("change", function () {
-      changeLanguage(this.value);
-    });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+    const key = element.getAttribute("data-i18n-placeholder");
+
+    if (words[key] !== undefined) {
+      element.placeholder = words[key];
+    }
+  });
+
+  languageSelect.value = selected;
+  localStorage.setItem("gogym-language", selected);
+
+  if (typeof loadGoGymBlog === "function") {
+    loadGoGymBlog();
+  }
+}
+
+languageSelect.addEventListener("change", function () {
+  changeLanguage(this.value);
+});
 
     // Mobile menu
     const menuToggle = document.getElementById("menuToggle");
