@@ -946,7 +946,9 @@
 
     const languageSelect = document.getElementById("languageSelect");
 
-    function changeLanguage(language) {
+    function changeLanguage(language) if (typeof loadGoGymBlog === "function") {
+  loadGoGymBlog();
+} {
       const selected = translations[language] ? language : "ar";
       const words = translations[selected];
 
