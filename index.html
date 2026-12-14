@@ -161,6 +161,83 @@
       header { flex-direction: column; gap: 15px; }
       nav a { margin: 0 7px; font-size: 14px; }
     }
+    
+/* GoGym Hero Upgrade */
+
+.hero {
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  padding: 80px 8%;
+  background:
+    linear-gradient(90deg, #080808 5%, #080808dd 48%, #08080833),
+    url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600')
+    center/cover no-repeat;
+}
+
+.hero-content {
+  max-width: 700px;
+}
+
+.hero-tag {
+  display: inline-block;
+  color: #ff6b00;
+  font-weight: bold;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 8vw, 90px);
+  line-height: 1.05;
+  font-weight: 900;
+}
+
+.hero h1 span {
+  color: #ff6b00;
+}
+
+.hero p {
+  max-width: 520px;
+  color: #ddd;
+  font-size: 19px;
+  margin: 25px 0;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 50px;
+  flex-wrap: wrap;
+}
+
+.hero-stats div {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-stats strong {
+  color: #ff6b00;
+  font-size: 28px;
+}
+
+.hero-stats span {
+  font-size: 11px;
+  color: #ccc;
+  letter-spacing: 2px;
+}
+
+@media(max-width: 600px) {
+  .hero {
+    min-height: 75vh;
+    padding: 55px 6%;
+  }
+
+  .hero-stats {
+    gap: 20px;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -190,12 +267,32 @@
 
   
   <main>
-    <div class="hero" id="home">
-      <div class="hero-content">
-        <h1>YOUR BODY.<br><span>YOUR POWER.</span></h1>
-        <p>Repoussez vos limites et construisez la meilleure version de vous-même avec GoGym.</p>
-        <a href="#services" class="btn">Découvrir nos services</a>
-      </div>
+    
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="hero-tag">WELCOME TO GOGYM</span>
+
+    <h1>
+      YOUR BODY.<br>
+      <span>YOUR POWER.</span>
+    </h1>
+
+    <p data-i18n="description">
+      Repoussez vos limites et construisez la meilleure version de vous-même avec GoGym.
+    </p>
+
+    <a href="#services" class="btn" data-i18n="button">
+      Découvrir nos services
+    </a>
+
+    <div class="hero-stats">
+      <div><strong>100%</strong><span>DEDICATION</span></div>
+      <div><strong>24/7</strong><span>YOUR GOAL</span></div>
+      <div><strong>GO</strong><span>BE STRONG</span></div>
+    </div>
+  </div>
+</section>
+
     </div>
 
     <section id="services">
