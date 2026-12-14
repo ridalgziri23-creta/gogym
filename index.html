@@ -6,6 +6,92 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="GoGym - Transformez votre corps, dépassez vos limites.">
   <title>GoGym | Fitness Club</title>
+  
+/* GoGym Professional Header */
+
+.main-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 8%;
+  background: rgba(8, 8, 8, 0.97);
+  border-bottom: 1px solid #292929;
+}
+
+.main-header .logo {
+  font-size: 30px;
+  font-weight: 900;
+  color: white;
+  text-decoration: none;
+}
+
+.main-header .logo span {
+  color: #ff6b00;
+}
+
+.main-nav {
+  display: flex;
+  gap: 28px;
+}
+
+.main-nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.main-nav a:hover {
+  color: #ff6b00;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-actions select {
+  background: #222;
+  color: white;
+  border: 1px solid #ff6b00;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.header-btn {
+  background: #ff6b00;
+  color: white;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.header-btn:hover {
+  background: white;
+  color: #ff6b00;
+}
+
+@media (max-width: 650px) {
+  .main-header {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    padding: 15px 4%;
+  }
+
+  .main-nav {
+    gap: 15px;
+  }
+
+  .header-btn {
+    display: none;
+  }
+}
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -78,22 +164,30 @@
   </style>
 </head>
 <body>
-<header>
-  <div class="logo">GO<span>GYM</span></div>
 
-  <nav>
+<header class="main-header">
+  <a href="#home" class="logo">
+    GO<span>GYM</span>
+  </a>
+
+  <nav class="main-nav">
     <a href="#home" data-i18n="home">Accueil</a>
     <a href="#services" data-i18n="services">Services</a>
     <a href="#contact" data-i18n="contact">Contact</a>
   </nav>
 
-  <select id="language" onchange="changeLanguage(this.value)"
-    aria-label="Choose language">
-    <option value="fr">FR</option>
-    <option value="ar">AR</option>
-    <option value="en">EN</option>
-  </select>
+  <div class="header-actions">
+    <select id="language" onchange="changeLanguage(this.value)">
+      <option value="fr">FR</option>
+      <option value="ar">AR</option>
+      <option value="en">EN</option>
+    </select>
+    <a href="#contact" class="header-btn" data-i18n="contact">
+      Contact
+    </a>
+  </div>
 </header>
+
   
   <main>
     <div class="hero" id="home">
