@@ -1,414 +1,934 @@
-
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="GoGym - Transformez votre corps, dépassez vos limites.">
-  <title>GoGym | Fitness Club</title>
-  <style>
-/* GoGym Professional Header */
-.main-header {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 18px 8%;
-  background: rgba(8, 8, 8, 0.97);
-  border-bottom: 1px solid #292929;
-}
+  <meta name="description" content="GoGym - غيّر جسمك، قوّي إرادتك، وابدأ رحلتك نحو اللياقة.">
+  <title>GoGym | Fitness & Training</title>
 
-.main-header .logo {
-  font-size: 30px;
-  font-weight: 900;
-  color: white;
-  text-decoration: none;
-}
-
-.main-header .logo span {
-  color: #ff6b00;
-}
-
-.main-nav {
-  display: flex;
-  gap: 28px;
-}
-
-.main-nav a {
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-  transition: 0.3s;
-}
-
-.main-nav a:hover {
-  color: #ff6b00;
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.header-actions select {
-  background: #222;
-  color: white;
-  border: 1px solid #ff6b00;
-  padding: 10px;
-  border-radius: 5px;
-}
-
-.header-btn {
-  background: #ff6b00;
-  color: white;
-  text-decoration: none;
-  padding: 10px 18px;
-  border-radius: 5px;
-  font-weight: bold;
-}
-
-.header-btn:hover {
-  background: white;
-  color: #ff6b00;
-}
-
-@media (max-width: 650px) {
-  .main-header {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
-    padding: 15px 4%;
-  }
-
-  .main-nav {
-    gap: 15px;
-  }
-
-  .header-btn {
-    display: none;
-  }
-}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --black: #101010;
+      --dark: #181818;
+      --orange: #ff6b00;
+      --white: #ffffff;
+      --gray: #a5a5a5;
+      --light: #f5f5f5;
+      --transition: 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: Arial, sans-serif;
-      background: #101010;
-      color: white;
-      line-height: 1.6;
+      font-family: 'Cairo', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      line-height: 1.7;
     }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 22px 8%;
-      background: #080808;
+
+    body.en,
+    body.fr {
+      font-family: 'Montserrat', sans-serif;
     }
-    .logo { font-size: 28px; font-weight: 900; }
-    .logo span { color: #ff6b00; }
-    nav a {
-      color: white;
+
+    a {
       text-decoration: none;
-      margin-left: 22px;
+      color: inherit;
     }
-    nav a:hover { color: #ff6b00; }
-    .hero {
-      min-height: 75vh;
+
+    button,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1150px, 90%);
+      margin: auto;
+    }
+
+    .section {
+      padding: 90px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title span {
+      color: var(--orange);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 900;
+      margin-top: 8px;
+    }
+
+    /* HEADER */
+
+    header {
+      background: var(--black);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.15);
+    }
+
+    .navbar {
+      min-height: 78px;
       display: flex;
       align-items: center;
-      padding: 70px 8%;
-      background: linear-gradient(90deg, #101010 20%, #101010aa),
-      url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600') center/cover;
+      justify-content: space-between;
+      gap: 20px;
     }
-    .hero-content { max-width: 650px; }
-    .hero h1 { font-size: clamp(42px, 7vw, 76px); line-height: 1.1; }
-    .hero h1 span { color: #ff6b00; }
-    .hero p { margin: 22px 0; color: #ccc; font-size: 18px; }
+
+    .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 29px;
+      font-weight: 900;
+      color: var(--white);
+    }
+
+    .logo span {
+      color: var(--orange);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--orange);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .language-select {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid #555;
+      border-radius: 6px;
+      padding: 7px 10px;
+      outline: none;
+    }
+
+    .language-select option {
+      color: var(--black);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      color: var(--white);
+      font-size: 28px;
+    }
+
+    /* BUTTONS */
+
     .btn {
       display: inline-block;
-      padding: 14px 28px;
-      background: #ff6b00;
-      color: white;
-      text-decoration: none;
-      font-weight: bold;
+      padding: 13px 27px;
       border-radius: 5px;
+      font-weight: 800;
+      transition: var(--transition);
     }
-    section { padding: 75px 8%; text-align: center; }
-    h2 { font-size: 36px; margin-bottom: 30px; }
-    h2 span { color: #ff6b00; }
-    .cards {
+
+    .btn-orange {
+      background: var(--orange);
+      color: var(--white);
+    }
+
+    .btn-orange:hover {
+      background: #e85f00;
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      border: 2px solid var(--white);
+      color: var(--white);
+    }
+
+    .btn-outline:hover {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      color: var(--white);
+      background:
+        linear-gradient(90deg, rgba(0,0,0,0.88), rgba(0,0,0,0.45)),
+        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=85')
+        center/cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 700px;
+      padding: 90px 0;
+    }
+
+    .hero-label {
+      color: var(--orange);
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 68px);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: var(--orange);
+    }
+
+    .hero p {
+      color: #dddddd;
+      font-size: 17px;
+      max-width: 550px;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    /* SERVICES */
+
+    .services {
+      background: var(--light);
+    }
+
+    .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
     }
-    .card {
-      padding: 35px 22px;
-      background: #1d1d1d;
-      border-bottom: 3px solid #ff6b00;
-      border-radius: 8px;
-    }
-    .card h3 { color: #ff6b00; margin-bottom: 12px; }
-    footer {
-      padding: 25px;
-      background: #080808;
+
+    .service-card {
+      background: var(--white);
+      padding: 35px 25px;
+      border-radius: 10px;
       text-align: center;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+      transition: var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    }
+
+    .service-icon {
+      width: 70px;
+      height: 70px;
+      background: #fff0e5;
+      color: var(--orange);
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      font-size: 30px;
+      margin: 0 auto 20px;
+    }
+
+    .service-card h3 {
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      color: #777;
+      font-size: 14px;
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .about-content h2 {
+      font-size: 36px;
+      font-weight: 900;
+      margin-bottom: 20px;
+    }
+
+    .about-content h2 span {
+      color: var(--orange);
+    }
+
+    .about-content p {
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    /* STATS */
+
+    .stats {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+
+    .stat-item h3 {
+      color: var(--orange);
+      font-size: 38px;
+      font-weight: 900;
+    }
+
+    .stat-item p {
+      color: #cccccc;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      background: var(--light);
+    }
+
+    .contact-box {
+      max-width: 700px;
+      margin: auto;
+      background: var(--white);
+      padding: 35px;
+      border-radius: 10px;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 15px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      outline: none;
+      font: inherit;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--orange);
+    }
+
+    .contact-form textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: var(--black);
+      color: var(--white);
+      padding: 35px 0;
+      text-align: center;
+    }
+
+    footer p {
       color: #aaa;
+      font-size: 14px;
     }
-    @media(max-width: 600px) {
-      header { flex-direction: column; gap: 15px; }
-      nav a { margin: 0 7px; font-size: 14px; }
+
+    footer span {
+      color: var(--orange);
     }
-    
-/* GoGym Hero Upgrade */
 
-.hero {
-  min-height: 85vh;
-  display: flex;
-  align-items: center;
-  padding: 80px 8%;
-  background:
-    linear-gradient(90deg, #080808 5%, #080808dd 48%, #08080833),
-    url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600')
-    center/cover no-repeat;
-}
+    /* LANGUAGE DIRECTION */
 
-.hero-content {
-  max-width: 700px;
-}
+    body.en,
+    body.fr {
+      direction: ltr;
+      text-align: left;
+    }
 
-.hero-tag {
-  display: inline-block;
-  color: #ff6b00;
-  font-weight: bold;
-  letter-spacing: 4px;
-  margin-bottom: 20px;
-}
+    /* RESPONSIVE */
 
-.hero h1 {
-  font-size: clamp(48px, 8vw, 90px);
-  line-height: 1.05;
-  font-weight: 900;
-}
+    @media (max-width: 900px) {
+      .nav-links {
+        gap: 15px;
+      }
 
-.hero h1 span {
-  color: #ff6b00;
-}
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
 
-.hero p {
-  max-width: 520px;
-  color: #ddd;
-  font-size: 19px;
-  margin: 25px 0;
-}
+      .about-grid {
+        gap: 30px;
+      }
+    }
 
-.hero-stats {
-  display: flex;
-  gap: 40px;
-  margin-top: 50px;
-  flex-wrap: wrap;
-}
+    @media (max-width: 700px) {
+      .navbar {
+        flex-wrap: wrap;
+      }
 
-.hero-stats div {
-  display: flex;
-  flex-direction: column;
-}
+      .menu-toggle {
+        display: block;
+      }
 
-.hero-stats strong {
-  color: #ff6b00;
-  font-size: 28px;
-}
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 0 25px;
+      }
 
-.hero-stats span {
-  font-size: 11px;
-  color: #ccc;
-  letter-spacing: 2px;
-}
+      .nav-links.active {
+        display: flex;
+      }
 
-@media(max-width: 600px) {
-  .hero {
-    min-height: 75vh;
-    padding: 55px 6%;
-  }
+      .hero {
+        min-height: 550px;
+      }
 
-  .hero-stats {
-    gap: 20px;
-  }
-}
+      .services-grid,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
 
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 35px;
+      }
+
+      .about-image img {
+        height: 300px;
+      }
+
+      .section {
+        padding: 65px 0;
+      }
+
+      .contact-box {
+        padding: 22px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .logo {
+        font-size: 24px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
   </style>
 </head>
-<body>
-
-<header class="main-header">
-  <a href="#home" class="logo">
-    GO<span>GYM</span>
-  </a>
-
-  <nav class="main-nav">
-    <a href="#home" data-i18n="home">Accueil</a>
-    <a href="#services" data-i18n="services">Services</a>
-    <a href="#contact" data-i18n="contact">Contact</a>
-  </nav>
-
-  <div class="header-actions">
-    <select id="language" onchange="changeLanguage(this.value)">
-      <option value="fr">FR</option>
-      <option value="ar">AR</option>
-      <option value="en">EN</option>
-    </select>
-    <a href="#contact" class="header-btn" data-i18n="contact">
-      Contact
-    </a>
-  </div>
-</header>
-
-  
-  <main>
+  <body>
     
-<section class="hero" id="home">
-  <div class="hero-content">
-    <span class="hero-tag">WELCOME TO GOGYM</span>
+  <!-- HEADER -->
+  <header>
+    <div class="container navbar">
 
-    <h1>
-      YOUR BODY.<br>
-      <span>YOUR POWER.</span>
-    </h1>
+      <a href="#home" class="logo">GO<span>GYM</span></a>
 
-    <p data-i18n="description">
-      Repoussez vos limites et construisez la meilleure version de vous-même avec GoGym.
-    </p>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+        ☰
+      </button>
 
-    <a href="#services" class="btn" data-i18n="button">
-      Découvrir nos services
-    </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" data-i18n="navHome">الرئيسية</a></li>
+        <li><a href="#services" data-i18n="navServices">خدماتنا</a></li>
+        <li><a href="#about" data-i18n="navAbout">من نحن</a></li>
+        <li><a href="#contact" data-i18n="navContact">اتصل بنا</a></li>
+      </ul>
 
-    <div class="hero-stats">
-      <div><strong>100%</strong><span>DEDICATION</span></div>
-      <div><strong>24/7</strong><span>YOUR GOAL</span></div>
-      <div><strong>GO</strong><span>BE STRONG</span></div>
-    </div>
-  </div>
-</section>
-    <section id="services">
-      <h2>Nos <span>Services</span></h2>
-      <div class="cards">
-        <div class="card">
-          <h3>Musculation</h3>
-          <p>Développez votre force et votre endurance.</p>
-        </div>
-        <div class="card">
-          <h3>Cardio</h3>
-          <p>Améliorez votre condition physique.</p>
-        </div>
-        <div class="card">
-          <h3>Coaching</h3>
-          <p>Un accompagnement adapté à vos objectifs.</p>
-        </div>
+      <div class="nav-actions">
+        <select class="language-select" id="languageSelect" aria-label="Choose language">
+          <option value="ar">العربية</option>
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+        </select>
       </div>
-    </section>
 
-    <section id="contact">
-      <h2>Rejoignez <span>GoGym</span></h2>
-      <p>Votre transformation commence aujourd'hui.</p>
-      <br>
-      <a class="btn" href="mailto:contact@gogym.com">Contactez-nous</a>
-    </section>
-  </main>
+    </div>
+  </header>
 
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+
+        <div class="hero-label" data-i18n="heroLabel">
+          مرحباً بك في GoGym
+        </div>
+
+        <h1 data-i18n="heroTitle">
+          غيّر جسمك،<br>
+          قوّي <span>إرادتك</span>
+        </h1>
+
+        <p data-i18n="heroDescription">
+          ابدأ رحلتك نحو جسم أقوى وحياة أكثر صحة. نحن هنا لمساعدتك على تحقيق أهدافك الرياضية.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-orange" data-i18n="heroButton1">
+            ابدأ الآن
+          </a>
+
+          <a href="#services" class="btn btn-outline" data-i18n="heroButton2">
+            اكتشف خدماتنا
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section services" id="services">
+    <div class="container">
+
+      <div class="section-title">
+        <span data-i18n="servicesLabel">ماذا نقدم؟</span>
+        <h2 data-i18n="servicesTitle">خدماتنا الرياضية</h2>
+      </div>
+
+      <div class="services-grid">
+
+        <div class="service-card">
+          <div class="service-icon">🏋️</div>
+          <h3 data-i18n="service1Title">كمال الأجسام</h3>
+          <p data-i18n="service1Text">
+            تمارين القوة وبناء العضلات وتحسين اللياقة البدنية.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🏃</div>
+          <h3 data-i18n="service2Title">اللياقة البدنية</h3>
+          <p data-i18n="service2Text">
+            برامج رياضية لتحسين القدرة على التحمل والنشاط اليومي.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🥗</div>
+          <h3 data-i18n="service3Title">التغذية الصحية</h3>
+          <p data-i18n="service3Text">
+            نصائح غذائية تساعدك على اتباع نمط حياة صحي ومتوازن.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container about-grid">
+
+      <div class="about-image">
+        <img
+          src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1000&q=85"
+          alt="Gym training"
+        >
+      </div>
+
+      <div class="about-content">
+        <div class="hero-label" data-i18n="aboutLabel">
+          قصتنا
+        </div>
+
+        <h2 data-i18n="aboutTitle">
+          أكثر من مجرد <span>رياضة</span>
+        </h2>
+
+        <p data-i18n="aboutText1">
+          GoGym هو فضاء يجمع بين الشغف بالرياضة والرغبة في تطوير الذات.
+        </p>
+
+        <p data-i18n="aboutText2">
+          هدفنا هو تشجيعك على تبني أسلوب حياة نشيط وصحي، ومساعدتك على الاستمرار في رحلتك الرياضية.
+        </p>
+
+        <a href="#contact" class="btn btn-orange" data-i18n="aboutButton">
+          تواصل معنا
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="section stats">
+    <div class="container stats-grid">
+
+      <div class="stat-item">
+        <h3>100%</h3>
+        <p data-i18n="stat1">الالتزام</p>
+      </div>
+
+      <div class="stat-item">
+        <h3>24/7</h3>
+        <p data-i18n="stat2">الطموح</p>
+      </div>
+
+      <div class="stat-item">
+        <h3>3</h3>
+        <p data-i18n="stat3">برامج رياضية</p>
+      </div>
+
+      <div class="stat-item">
+        <h3>1</h3>
+        <p data-i18n="stat4">هدف: النجاح</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="container">
+
+      <div class="section-title">
+        <span data-i18n="contactLabel">نحن هنا لمساعدتك</span>
+        <h2 data-i18n="contactTitle">تواصل معنا</h2>
+      </div>
+
+      <div class="contact-box">
+
+        <form class="contact-form" id="contactForm">
+
+          <input
+            type="text"
+            id="contactName"
+            placeholder="الاسم الكامل"
+            data-i18n-placeholder="namePlaceholder"
+            required
+          >
+
+          <input
+            type="email"
+            id="contactEmail"
+            placeholder="البريد الإلكتروني"
+            data-i18n-placeholder="emailPlaceholder"
+            required
+          >
+
+          <textarea
+            id="contactMessage"
+            placeholder="اكتب رسالتك هنا..."
+            data-i18n-placeholder="messagePlaceholder"
+            required
+          ></textarea>
+
+          <button type="submit" class="btn btn-orange" data-i18n="sendButton">
+            إرسال الرسالة
+          </button>
+
+          <p id="formMessage" role="status" aria-live="polite"></p>
+
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
   <footer>
-    © 2026 GoGym. Tous droits réservés.
+    <div class="container">
+      <a href="#home" class="logo">GO<span>GYM</span></a>
+
+      <p data-i18n="footerText">
+        ابدأ اليوم، واصنع النسخة الأفضل من نفسك.
+      </p>
+
+      <p>
+        © <span id="currentYear"></span> GoGym.
+        <span data-i18n="copyright">جميع الحقوق محفوظة.</span>
+      </p>
+    </div>
   </footer>
- 
-<script>
-const translations = {
-  fr: {
-    home: "Accueil",
-    services: "Services",
-    contact: "Contact",
-    title: "YOUR BODY.<br>YOUR POWER.",
-    description: "Repoussez vos limites et construisez la meilleure version de vous-même avec GoGym.",
-    button: "Découvrir nos services",
-    serviceTitle: "Nos Services",
-    muscle: "Musculation",
-    muscleDesc: "Développez votre force et votre endurance.",
-    cardio: "Cardio",
-    cardioDesc: "Améliorez votre condition physique.",
-    coaching: "Coaching",
-    coachingDesc: "Un accompagnement adapté à vos objectifs.",
-    join: "Rejoignez GoGym",
-    joinDesc: "Votre transformation commence aujourd'hui.",
-    contactButton: "Contactez-nous"
-  },
-  ar: {
-    home: "الرئيسية",
-    services: "خدماتنا",
-    contact: "اتصل بنا",
-    title: "جسمك.<br>قوتك.",
-    description: "تجاوز حدودك وابنِ أفضل نسخة من نفسك مع GoGym.",
-    button: "اكتشف خدماتنا",
-    serviceTitle: "خدماتنا",
-    muscle: "كمال الأجسام",
-    muscleDesc: "طور قوتك وقدرتك على التحمل.",
-    cardio: "الكارديو",
-    cardioDesc: "حسن لياقتك البدنية.",
-    coaching: "التدريب الشخصي",
-    coachingDesc: "مرافقة تناسب أهدافك.",
-    join: "انضم إلى GoGym",
-    joinDesc: "رحلة التغيير تبدأ اليوم.",
-    contactButton: "اتصل بنا"
-  },
-  en: {
-    home: "Home",
-    services: "Services",
-    contact: "Contact",
-    title: "YOUR BODY.<br>YOUR POWER.",
-    description: "Push your limits and build the best version of yourself with GoGym.",
-    button: "Discover our services",
-    serviceTitle: "Our Services",
-    muscle: "Bodybuilding",
-    muscleDesc: "Build your strength and endurance.",
-    cardio: "Cardio",
-    cardioDesc: "Improve your fitness.",
-    coaching: "Personal Coaching",
-    coachingDesc: "Support tailored to your goals.",
-    join: "Join GoGym",
-    joinDesc: "Your transformation starts today.",
-    contactButton: "Contact us"
-  }
-};
+    <!-- JAVASCRIPT -->
+  <script>
+    const translations = {
+      ar: {
+        navHome: "الرئيسية",
+        navServices: "خدماتنا",
+        navAbout: "من نحن",
+        navContact: "اتصل بنا",
 
-function changeLanguage(lang) {
-  const t = translations[lang];
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        heroLabel: "مرحباً بك في GoGym",
+        heroTitle: 'غيّر جسمك،<br>قوّي <span>إرادتك</span>',
+        heroDescription: "ابدأ رحلتك نحو جسم أقوى وحياة أكثر صحة. نحن هنا لمساعدتك على تحقيق أهدافك الرياضية.",
+        heroButton1: "ابدأ الآن",
+        heroButton2: "اكتشف خدماتنا",
 
-  document.querySelectorAll("[data-i18n]").forEach(el => {
-    el.textContent = t[el.dataset.i18n];
-  });
+        servicesLabel: "ماذا نقدم؟",
+        servicesTitle: "خدماتنا الرياضية",
+        service1Title: "كمال الأجسام",
+        service1Text: "تمارين القوة وبناء العضلات وتحسين اللياقة البدنية.",
+        service2Title: "اللياقة البدنية",
+        service2Text: "برامج رياضية لتحسين القدرة على التحمل والنشاط اليومي.",
+        service3Title: "التغذية الصحية",
+        service3Text: "نصائح غذائية تساعدك على اتباع نمط حياة صحي ومتوازن.",
 
-  document.querySelector(".hero h1").innerHTML = t.title;
-  document.querySelector(".hero p").textContent = t.description;
-  document.querySelector(".hero .btn").textContent = t.button;
+        aboutLabel: "قصتنا",
+        aboutTitle: 'أكثر من مجرد <span>رياضة</span>',
+        aboutText1: "GoGym هو فضاء يجمع بين الشغف بالرياضة والرغبة في تطوير الذات.",
+        aboutText2: "هدفنا هو تشجيعك على تبني أسلوب حياة نشيط وصحي، ومساعدتك على الاستمرار في رحلتك الرياضية.",
+        aboutButton: "تواصل معنا",
 
-  const sections = document.querySelectorAll("section");
-  sections[0].querySelector("h2").innerHTML = t.serviceTitle;
-  const cards = sections[0].querySelectorAll(".card");
-  ["muscle", "cardio", "coaching"].forEach((key, i) => {
-    cards[i].querySelector("h3").textContent = t[key];
-    cards[i].querySelector("p").textContent = t[key + "Desc"];
-  });
+        stat1: "الالتزام",
+        stat2: "الطموح",
+        stat3: "برامج رياضية",
+        stat4: "هدف: النجاح",
 
-  sections[1].querySelector("h2").textContent = t.join;
-  sections[1].querySelector("p").textContent = t.joinDesc;
-  sections[1].querySelector(".btn").textContent = t.contactButton;
-}
+        contactLabel: "نحن هنا لمساعدتك",
+        contactTitle: "تواصل معنا",
+        namePlaceholder: "الاسم الكامل",
+        emailPlaceholder: "البريد الإلكتروني",
+        messagePlaceholder: "اكتب رسالتك هنا...",
+        sendButton: "إرسال الرسالة",
+        formSuccess: "تم التحقق من البيانات. نموذج الإرسال يحتاج إلى ربط بخدمة بريد إلكتروني حتى تصل الرسالة إلينا.",
 
-document.getElementById("language").addEventListener("change", function() {
-  changeLanguage(this.value);
-});
-</script> 
+        footerText: "ابدأ اليوم، واصنع النسخة الأفضل من نفسك.",
+        copyright: "جميع الحقوق محفوظة."
+      },
+
+      fr: {
+        navHome: "Accueil",
+        navServices: "Services",
+        navAbout: "À propos",
+        navContact: "Contact",
+
+        heroLabel: "Bienvenue chez GoGym",
+        heroTitle: 'Transformez votre corps,<br>renforcez votre <span>volonté</span>',
+        heroDescription: "Commencez votre parcours vers un corps plus fort et une vie plus saine. Nous sommes là pour vous aider à atteindre vos objectifs.",
+        heroButton1: "Commencer",
+        heroButton2: "Découvrir nos services",
+
+        servicesLabel: "Que proposons-nous ?",
+        servicesTitle: "Nos services sportifs",
+        service1Title: "Musculation",
+        service1Text: "Entraînement de force, développement musculaire et amélioration de la condition physique.",
+        service2Title: "Fitness",
+        service2Text: "Programmes sportifs pour améliorer l'endurance et l'énergie au quotidien.",
+        service3Title: "Nutrition saine",
+        service3Text: "Conseils nutritionnels pour adopter un mode de vie sain et équilibré.",
+
+        aboutLabel: "Notre histoire",
+        aboutTitle: 'Plus que du <span>sport</span>',
+        aboutText1: "GoGym est un espace qui réunit la passion du sport et le désir de se dépasser.",
+        aboutText2: "Notre objectif est de vous encourager à adopter un mode de vie actif et sain et à poursuivre votre parcours sportif.",
+        aboutButton: "Contactez-nous",
+
+        stat1: "Engagement",
+        stat2: "Ambition",
+        stat3: "Programmes sportifs",
+        stat4: "Objectif : réussir",
+
+        contactLabel: "Nous sommes là pour vous aider",
+        contactTitle: "Contactez-nous",
+        namePlaceholder: "Nom complet",
+        emailPlaceholder: "Adresse e-mail",
+        messagePlaceholder: "Écrivez votre message ici...",
+        sendButton: "Envoyer le message",
+        formSuccess: "Vos informations ont été vérifiées. Le formulaire doit être relié à un service e-mail pour recevoir votre message.",
+
+        footerText: "Commencez aujourd'hui et devenez la meilleure version de vous-même.",
+        copyright: "Tous droits réservés."
+      },
+
+      en: {
+        navHome: "Home",
+        navServices: "Services",
+        navAbout: "About",
+        navContact: "Contact",
+
+        heroLabel: "Welcome to GoGym",
+        heroTitle: 'Transform your body,<br>strengthen your <span>will</span>',
+        heroDescription: "Start your journey towards a stronger body and a healthier life. We are here to help you achieve your fitness goals.",
+        heroButton1: "Get Started",
+        heroButton2: "Explore Services",
+
+        servicesLabel: "What We Offer",
+        servicesTitle: "Our Fitness Services",
+        service1Title: "Bodybuilding",
+        service1Text: "Strength training, muscle building and improved physical fitness.",
+        service2Title: "Fitness",
+        service2Text: "Training programs to improve endurance and daily energy.",
+        service3Title: "Healthy Nutrition",
+        service3Text: "Nutrition tips to help you adopt a healthy and balanced lifestyle.",
+
+        aboutLabel: "Our Story",
+        aboutTitle: 'More Than Just <span>Fitness</span>',
+        aboutText1: "GoGym is a place that brings together a passion for fitness and the desire for self-improvement.",
+        aboutText2: "Our goal is to encourage you to adopt an active and healthy lifestyle and keep moving forward on your fitness journey.",
+        aboutButton: "Contact Us",
+
+        stat1: "Commitment",
+        stat2: "Ambition",
+        stat3: "Fitness Programs",
+        stat4: "One Goal: Success",
+
+        contactLabel: "We Are Here to Help",
+        contactTitle: "Contact Us",
+        namePlaceholder: "Full Name",
+        emailPlaceholder: "Email Address",
+        messagePlaceholder: "Write your message here...",
+        sendButton: "Send Message",
+        formSuccess: "Your information has been checked. Connect the form to an email service to receive messages.",
+
+        footerText: "Start today and become the best version of yourself.",
+        copyright: "All rights reserved."
+      }
+    };
+
+    const languageSelect = document.getElementById("languageSelect");
+
+    function changeLanguage(language) {
+      const selected = translations[language] ? language : "ar";
+      const words = translations[selected];
+
+      document.documentElement.lang = selected;
+      document.documentElement.dir = selected === "ar" ? "rtl" : "ltr";
+
+      document.body.classList.remove("ar", "fr", "en");
+      document.body.classList.add(selected);
+
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.getAttribute("data-i18n");
+
+        if (words[key] !== undefined) {
+          element.innerHTML = words[key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+        const key = element.getAttribute("data-i18n-placeholder");
+
+        if (words[key] !== undefined) {
+          element.placeholder = words[key];
+        }
+      });
+
+      languageSelect.value = selected;
+      localStorage.setItem("gogym-language", selected);
+    }
+
+    languageSelect.addEventListener("change", function () {
+      changeLanguage(this.value);
+    });
+
+    // Mobile menu
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", function () {
+      navLinks.classList.toggle("active");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("active");
+      });
+    });
+
+    // Contact form
+    const contactForm = document.getElementById("contactForm");
+
+    contactForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const name = document.getElementById("contactName").value.trim();
+      const email = document.getElementById("contactEmail").value.trim();
+      const message = document.getElementById("contactMessage").value.trim();
+
+      if (!name || !email || !message) {
+        return;
+      }
+
+      const language = languageSelect.value;
+      document.getElementById("formMessage").textContent =
+        translations[language].formSuccess;
+
+      contactForm.reset();
+    });
+
+    // Current year
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+
+    // Load saved language
+    const savedLanguage = localStorage.getItem("gogym-language") || "ar";
+    changeLanguage(savedLanguage);
+  </script>
+
 </body>
 </html>
