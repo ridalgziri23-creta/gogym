@@ -78,15 +78,23 @@
   </style>
 </head>
 <body>
-  <header>
-    <div class="logo">GO<span>GYM</span></div>
-    <nav>
-      <a href="#home">Accueil</a>
-      <a href="#services">Services</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+<header>
+  <div class="logo">GO<span>GYM</span></div>
 
+  <nav>
+    <a href="#home" data-i18n="home">Accueil</a>
+    <a href="#services" data-i18n="services">Services</a>
+    <a href="#contact" data-i18n="contact">Contact</a>
+  </nav>
+
+  <select id="language" onchange="changeLanguage(this.value)"
+    aria-label="Choose language">
+    <option value="fr">FR</option>
+    <option value="ar">AR</option>
+    <option value="en">EN</option>
+  </select>
+</header>
+  
   <main>
     <div class="hero" id="home">
       <div class="hero-content">
@@ -125,5 +133,94 @@
   <footer>
     © 2026 GoGym. Tous droits réservés.
   </footer>
+ 
+<script>
+const translations = {
+  fr: {
+    home: "Accueil",
+    services: "Services",
+    contact: "Contact",
+    title: "YOUR BODY.<br>YOUR POWER.",
+    description: "Repoussez vos limites et construisez la meilleure version de vous-même avec GoGym.",
+    button: "Découvrir nos services",
+    serviceTitle: "Nos Services",
+    muscle: "Musculation",
+    muscleDesc: "Développez votre force et votre endurance.",
+    cardio: "Cardio",
+    cardioDesc: "Améliorez votre condition physique.",
+    coaching: "Coaching",
+    coachingDesc: "Un accompagnement adapté à vos objectifs.",
+    join: "Rejoignez GoGym",
+    joinDesc: "Votre transformation commence aujourd'hui.",
+    contactButton: "Contactez-nous"
+  },
+  ar: {
+    home: "الرئيسية",
+    services: "خدماتنا",
+    contact: "اتصل بنا",
+    title: "جسمك.<br>قوتك.",
+    description: "تجاوز حدودك وابنِ أفضل نسخة من نفسك مع GoGym.",
+    button: "اكتشف خدماتنا",
+    serviceTitle: "خدماتنا",
+    muscle: "كمال الأجسام",
+    muscleDesc: "طور قوتك وقدرتك على التحمل.",
+    cardio: "الكارديو",
+    cardioDesc: "حسن لياقتك البدنية.",
+    coaching: "التدريب الشخصي",
+    coachingDesc: "مرافقة تناسب أهدافك.",
+    join: "انضم إلى GoGym",
+    joinDesc: "رحلة التغيير تبدأ اليوم.",
+    contactButton: "اتصل بنا"
+  },
+  en: {
+    home: "Home",
+    services: "Services",
+    contact: "Contact",
+    title: "YOUR BODY.<br>YOUR POWER.",
+    description: "Push your limits and build the best version of yourself with GoGym.",
+    button: "Discover our services",
+    serviceTitle: "Our Services",
+    muscle: "Bodybuilding",
+    muscleDesc: "Build your strength and endurance.",
+    cardio: "Cardio",
+    cardioDesc: "Improve your fitness.",
+    coaching: "Personal Coaching",
+    coachingDesc: "Support tailored to your goals.",
+    join: "Join GoGym",
+    joinDesc: "Your transformation starts today.",
+    contactButton: "Contact us"
+  }
+};
+
+function changeLanguage(lang) {
+  const t = translations[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    el.textContent = t[el.dataset.i18n];
+  });
+
+  document.querySelector(".hero h1").innerHTML = t.title;
+  document.querySelector(".hero p").textContent = t.description;
+  document.querySelector(".hero .btn").textContent = t.button;
+
+  const sections = document.querySelectorAll("section");
+  sections[0].querySelector("h2").innerHTML = t.serviceTitle;
+  const cards = sections[0].querySelectorAll(".card");
+  ["muscle", "cardio", "coaching"].forEach((key, i) => {
+    cards[i].querySelector("h3").textContent = t[key];
+    cards[i].querySelector("p").textContent = t[key + "Desc"];
+  });
+
+  sections[1].querySelector("h2").textContent = t.join;
+  sections[1].querySelector("p").textContent = t.joinDesc;
+  sections[1].querySelector(".btn").textContent = t.contactButton;
+}
+
+document.getElementById("language").addEventListener("change", function() {
+  changeLanguage(this.value);
+});
+</script> 
 </body>
 </html>
