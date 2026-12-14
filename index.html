@@ -936,12 +936,12 @@
 <script>
   const SUPABASE_URL = "https://lwgvoecnrbhidixcjwpw.supabase.co";
 
-  const SUPABASE_ANON_KEY = "sb_publishable_lcA3OP4aUGGIl1Gu6h4NKQ_XMwKQG-h";
+const SUPABASE_ANON_KEY = "sb_publishable_lcA3OP4aUGGIl1Gu6h4NKQ_XMwKQG-h";
 
-  const gogymClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_ANON_KEY
-  );
+const gogymClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
 
   async function testSupabaseConnection() {
     const { data, error } = await gogymClient
