@@ -310,6 +310,107 @@
   </div>
 </section>
 
+/* GO GYM STORE */
+
+.store-section {
+  background: #ffffff;
+}
+
+.store-intro {
+  text-align: center;
+  color: #777;
+  margin-top: -25px;
+  margin-bottom: 35px;
+}
+
+.store-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #eee;
+  box-shadow: 0 5px 22px rgba(0,0,0,.06);
+  transition: .3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 30px rgba(0,0,0,.12);
+}
+
+.product-image {
+  height: 240px;
+  background: #f5f5f5;
+  overflow: hidden;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .4s ease;
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.06);
+}
+
+.product-info {
+  padding: 22px;
+}
+
+.product-info h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  font-weight: 800;
+}
+
+.product-info p {
+  color: #777;
+  font-size: 14px;
+  min-height: 48px;
+}
+
+.product-price {
+  color: #ff6b00;
+  font-size: 23px;
+  font-weight: 900;
+  margin: 15px 0;
+}
+
+.product-order {
+  display: block;
+  text-align: center;
+  width: 100%;
+  padding: 12px;
+  background: #ff6b00;
+  color: white;
+  border-radius: 5px;
+  font-weight: 800;
+  transition: .3s ease;
+}
+
+.product-order:hover {
+  background: #e85f00;
+}
+
+@media (max-width: 800px) {
+  .store-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 500px) {
+  .store-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
     /* ABOUT */
 
     .about-grid {
@@ -523,6 +624,7 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="#home" data-i18n="navHome">الرئيسية</a></li>
         <li><a href="#articles">المقالات</a></li>
+        <li><a href="#store">المتجر</a></li>
         <li><a href="#services" data-i18n="navServices">خدماتنا</a></li>
         <li><a href="#about" data-i18n="navAbout">من نحن</a></li>
         <li><a href="#contact" data-i18n="navContact">اتصل بنا</a></li>
@@ -609,6 +711,73 @@
       </div>
     </div>
   </section>
+
+<!-- GO GYM STORE -->
+<section class="section store-section" id="store">
+  <div class="container">
+
+    <div class="section-title">
+      <span>GO GYM STORE</span>
+      <h2 id="storeTitle">متجر GoGym الرياضي</h2>
+    </div>
+
+    <p class="store-intro" id="storeDescription">
+      اكتشف منتجات رياضية تساعدك على تحقيق أهدافك.
+    </p>
+
+    <div class="store-grid">
+
+      <article class="product-card">
+        <div class="product-image">
+          <img
+            src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=85"
+            alt="معدات رياضية"
+            loading="lazy"
+          >
+        </div>
+        <div class="product-info">
+          <h3 id="product1Title">معدات التدريب</h3>
+          <p id="product1Description">معدات مناسبة للتمارين المنزلية واللياقة.</p>
+          <div class="product-price">199 درهم</div>
+          <a class="product-order" href="#contact" id="product1Button">اطلب الآن</a>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-image">
+          <img
+            src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=85"
+            alt="أوزان رياضية"
+            loading="lazy"
+          >
+        </div>
+        <div class="product-info">
+          <h3 id="product2Title">أوزان رياضية</h3>
+          <p id="product2Description">أوزان لتقوية العضلات وتحسين الأداء.</p>
+          <div class="product-price">299 درهم</div>
+          <a class="product-order" href="#contact" id="product2Button">اطلب الآن</a>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-image">
+          <img
+            src="https://images.unsplash.com/photo-1546483875-ad9014c88eba?auto=format&fit=crop&w=800&q=85"
+            alt="إكسسوارات رياضية"
+            loading="lazy"
+          >
+        </div>
+        <div class="product-info">
+          <h3 id="product3Title">إكسسوارات رياضية</h3>
+          <p id="product3Description">إكسسوارات مفيدة لتمارينك اليومية.</p>
+          <div class="product-price">149 درهم</div>
+          <a class="product-order" href="#contact" id="product3Button">اطلب الآن</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
 
   <!-- ABOUT -->
   <section class="section" id="about">
