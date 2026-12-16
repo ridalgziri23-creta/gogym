@@ -1205,6 +1205,7 @@ function changeLanguage(language) {
   }
 
   localStorage.setItem("gogym-language", selected);
+  document.dispatchEvent(new CustomEvent("gogym-language-change", { detail: { language: selected } }));
 
   if (typeof loadGoGymBlog === "function") {
     loadGoGymBlog();
@@ -1629,6 +1630,15 @@ async function loadGoGymStore() {
 }
 
 setupGoGymCart();
+
+// Keep every cart label and item synchronized with the selected site language.
+document.addEventListener("gogym-language-change", event => {
+  const language = event.detail && event.detail.language;
+  if (!["ar", "fr", "en"].includes(language)) return;
+  updateGoGymCartLanguage();
+  updateGoGymCheckoutLanguage();
+});
+
 
 // GO GYM BLOG SYSTEM
 
