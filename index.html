@@ -289,26 +289,58 @@
       color: #777;
       font-size: 14px;
     }
-<!-- BLOG ARTICLES -->
-<section class="section blog-section" id="articles">
-  <div class="container">
-    <div class="section-title">
-      <span>GO GYM BLOG</span>
-      <h2 id="articlesTitle">أحدث المقالات</h2>
-      <p id="articlesDescription">
-        اكتشف نصائح الرياضة والتغذية والصحة.
-      </p>
-    </div>
-
-    <div id="blogCategories" class="blog-categories"></div>
-
-    <div id="postsGrid" class="posts-grid">
-      <p>جاري تحميل المقالات...</p>
-    </div>
-
-    <p id="postsMessage" role="status"></p>
-  </div>
-</section>
+    /* BLOG ARTICLES */
+    .blog-section { background: var(--light); }
+    .blog-categories {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 30px;
+    }
+    .blog-category {
+      padding: 9px 18px;
+      border: 1px solid #ddd;
+      border-radius: 30px;
+      background: #fff;
+      color: var(--black);
+      font-weight: 700;
+    }
+    .blog-category.active,
+    .blog-category:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+    }
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .post-card {
+      overflow: hidden;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 5px 22px rgba(0,0,0,.06);
+    }
+    .post-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+    }
+    .post-card-content { padding: 22px; }
+    .post-card-content small {
+      color: var(--orange);
+      font-weight: 800;
+    }
+    .post-card-content h3 {
+      margin: 8px 0;
+      font-size: 19px;
+    }
+    .post-card-content p {
+      color: #777;
+      font-size: 14px;
+    }
 
 /* GO GYM STORE */
 
@@ -711,6 +743,27 @@
       </div>
     </div>
   </section>
+
+<!-- BLOG ARTICLES -->
+<section class="section blog-section" id="articles">
+  <div class="container">
+    <div class="section-title">
+      <span>GO GYM BLOG</span>
+      <h2 id="articlesTitle">أحدث المقالات</h2>
+      <p id="articlesDescription">
+        اكتشف نصائح الرياضة والتغذية والصحة.
+      </p>
+    </div>
+
+    <div id="blogCategories" class="blog-categories"></div>
+
+    <div id="postsGrid" class="posts-grid">
+      <p>جاري تحميل المقالات...</p>
+    </div>
+
+    <p id="postsMessage" role="status"></p>
+  </div>
+</section>
 
 <!-- GO GYM STORE -->
 <section class="section store-section" id="store">
