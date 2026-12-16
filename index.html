@@ -655,7 +655,7 @@
 
       <ul class="nav-links" id="navLinks">
         <li><a href="#home" data-i18n="navHome">الرئيسية</a></li>
-        <li><a href="#articles">المقالات</a></li>
+        <li><a href="#articles" data-i18n="navArticles">المقالات</a></li>
         <li><a href="#store" data-i18n="navStore">المتجر</a></li>
         <li><a href="#services" data-i18n="navServices">خدماتنا</a></li>
         <li><a href="#about" data-i18n="navAbout">من نحن</a></li>
@@ -963,6 +963,7 @@
     const translations = {
       ar: {
         navHome: "الرئيسية",
+        navArticles: "المقالات",
         navStore: "المتجر",
         navServices: "خدماتنا",
         navAbout: "من نحن",
@@ -1018,6 +1019,7 @@
 
       fr: {
         navHome: "Accueil",
+        navArticles: "Articles",
         navStore: "Boutique",
         navServices: "Services",
         navAbout: "À propos",
@@ -1073,6 +1075,7 @@
 
       en: {
         navHome: "Home",
+        navArticles: "Articles",
         navStore: "Store",
         navServices: "Services",
         navAbout: "About",
@@ -1160,8 +1163,8 @@ function changeLanguage(language) {
 
   localStorage.setItem("gogym-language", selected);
 
-  if (typeof loadGoGymBlog === "function") {
-    loadGoGymBlog();
+  if (typeof updateBlogLanguage === "function") {
+    updateBlogLanguage();
   }
 }
 
@@ -1432,6 +1435,21 @@ async function loadGoGymBlog() {
 
   blogCategories = categoriesResult.data || [];
   blogPosts = postsResult.data || [];
+
+  const title = document.getElementById("articlesTitle");
+  const description = document.getElementById("articlesDescription");
+
+  if (title) title.textContent = t.title;
+  if (description) description.textContent = t.description;
+
+  renderBlogCategories();
+  renderBlogPosts();
+}
+
+// Update blog labels and content without reloading data when language changes
+function updateBlogLanguage() {
+  const lang = getBlogLanguage();
+  const t = blogTranslations[lang];
 
   const title = document.getElementById("articlesTitle");
   const description = document.getElementById("articlesDescription");
