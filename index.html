@@ -378,12 +378,28 @@
   background: #e85f00;
 }
 
-.store-message {
-  text-align: center;
-  color: #777;
-  margin: 12px 0 25px;
-  min-height: 28px;
-}
+.store-message { text-align: center; color: #777; margin: 12px 0 25px; min-height: 28px; }
+.store-toolbar { display:flex; justify-content:flex-end; margin:0 0 20px; }
+.cart-open { display:inline-flex; align-items:center; gap:10px; border:0; border-radius:6px; padding:11px 16px; background:#171717; color:#fff; font:inherit; font-weight:800; cursor:pointer; }
+.cart-count { display:inline-grid; place-items:center; min-width:25px; height:25px; padding:0 6px; border-radius:50px; background:#ff6b00; color:#fff; font-size:13px; }
+.product-add-cart { display:block; width:100%; margin-top:10px; padding:12px; border:0; border-radius:5px; background:#171717; color:#fff; font:inherit; font-weight:800; cursor:pointer; }
+.product-add-cart:hover, .cart-open:hover { opacity:.88; }
+.cart-dialog { width:min(620px,calc(100% - 28px)); max-height:85vh; padding:24px; border:0; border-radius:12px; box-shadow:0 18px 60px rgba(0,0,0,.25); }
+.cart-dialog::backdrop { background:rgba(0,0,0,.58); }
+.cart-dialog-header { display:flex; align-items:center; justify-content:space-between; gap:15px; margin-bottom:18px; }
+.cart-dialog-header h2 { margin:0; font-size:22px; }
+.cart-close { border:0; background:transparent; font-size:30px; cursor:pointer; }
+.cart-items { display:grid; gap:12px; }
+.cart-empty { color:#777; text-align:center; padding:20px 0; }
+.cart-item { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; padding:12px 0; border-bottom:1px solid #eee; }
+.cart-item h3 { margin:0 0 5px; font-size:16px; }
+.cart-item-price { color:#ff6b00; font-weight:800; }
+.cart-item-actions { display:flex; align-items:center; gap:8px; }
+.cart-item-actions button { width:30px; height:30px; border:1px solid #ddd; border-radius:5px; background:#fff; cursor:pointer; }
+.cart-summary { display:flex; justify-content:space-between; gap:12px; padding-top:18px; margin-top:8px; border-top:2px solid #eee; }
+.cart-total { color:#ff6b00; }
+.cart-note { margin:15px 0 0; color:#777; font-size:13px; }
+@media (max-width:500px) { .store-toolbar { justify-content:stretch; } .cart-open { width:100%; justify-content:center; } .cart-dialog { padding:18px; } }
 .product-category {
   display: inline-block;
   color: #ff6b00;
@@ -818,7 +834,14 @@
     </div>
     <p class="store-intro" id="storeDescription">اكتشف منتجات رياضية تساعدك على تحقيق أهدافك.</p>
     <p id="storeMessage" class="store-message" role="status" aria-live="polite">جاري تحميل المنتجات...</p>
+    <div class="store-toolbar"><button type="button" id="openCartButton" class="cart-open" aria-haspopup="dialog"><span data-store-text="cartButton">سلة المشتريات</span><span id="cartCount" class="cart-count" aria-label="0">0</span></button></div>
     <div class="store-grid" id="storeGrid"></div>
+    <dialog id="cartDialog" class="cart-dialog" aria-labelledby="cartTitle">
+      <div class="cart-dialog-header"><h2 id="cartTitle" data-store-text="cartTitle">سلة المشتريات</h2><button type="button" id="closeCartButton" class="cart-close" aria-label="Close cart">×</button></div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-summary"><strong data-store-text="cartTotal">المجموع</strong><strong id="cartTotal" class="cart-total">0 MAD</strong></div>
+      <p class="cart-note" data-store-text="cartNote">الدفع وإتمام الطلب غير متاحين حالياً.</p>
+    </dialog>
   </div>
 </section>
 
@@ -1159,6 +1182,9 @@ function changeLanguage(language) {
   if (typeof loadGoGymStore === "function") {
     loadGoGymStore();
   }
+  if (typeof renderGoGymCart === "function") {
+    renderGoGymCart();
+  }
 }
 
 if (languageSelect) {
@@ -1229,19 +1255,25 @@ const storeTranslations = {
     loading: "جاري تحميل المنتجات...",
     empty: "لا توجد منتجات متاحة حالياً. سنضيف المنتجات قريباً.",
     error: "تعذر تحميل المنتجات حالياً. يرجى المحاولة لاحقاً.",
-    contact: "تواصل للطلب"
+    contact: "تواصل للطلب", addToCart: "أضف إلى السلة", cartButton: "سلة المشتريات",
+    cartTitle: "سلة المشتريات", cartTotal: "المجموع", cartEmpty: "سلتك فارغة حالياً.",
+    cartNote: "الدفع وإتمام الطلب غير متاحين حالياً.", remove: "حذف"
   },
   fr: {
     loading: "Chargement des produits...",
     empty: "Aucun produit disponible pour le moment. De nouveaux produits arrivent bientôt.",
     error: "Impossible de charger les produits. Veuillez réessayer plus tard.",
-    contact: "Nous contacter"
+    contact: "Nous contacter", addToCart: "Ajouter au panier", cartButton: "Panier",
+    cartTitle: "Votre panier", cartTotal: "Total", cartEmpty: "Votre panier est vide.",
+    cartNote: "Le paiement et la validation de commande ne sont pas encore disponibles.", remove: "Supprimer"
   },
   en: {
     loading: "Loading products...",
     empty: "No products are available yet. New products are coming soon.",
     error: "Could not load products right now. Please try again later.",
-    contact: "Contact to order"
+    contact: "Contact to order", addToCart: "Add to cart", cartButton: "Shopping cart",
+    cartTitle: "Your cart", cartTotal: "Total", cartEmpty: "Your cart is currently empty.",
+    cartNote: "Payment and order checkout are not available yet.", remove: "Remove"
   }
 };
 
@@ -1255,6 +1287,77 @@ function createStoreElement(tag, className, text) {
   if (className) element.className = className;
   if (text !== undefined && text !== null) element.textContent = text;
   return element;
+}
+
+let goGymCart = [];
+try {
+  const savedCart = JSON.parse(localStorage.getItem("gogym-cart") || "[]");
+  goGymCart = Array.isArray(savedCart) ? savedCart.filter(item => item && item.product && item.product.id && Number.isInteger(item.quantity) && item.quantity > 0) : [];
+} catch (_) { goGymCart = []; }
+
+function getStorePrice(product, lang) {
+  let amount = Number(product.price_mad), currency = "MAD";
+  if (lang === "fr" && product.price_eur !== null && product.price_eur !== undefined) { amount = Number(product.price_eur); currency = "EUR"; }
+  else if (lang === "en" && product.price_usd !== null && product.price_usd !== undefined) { amount = Number(product.price_usd); currency = "USD"; }
+  return { amount, currency };
+}
+function formatStorePrice(product, lang) {
+  const price = getStorePrice(product, lang);
+  const locale = lang === "ar" ? "ar-MA" : (lang === "fr" ? "fr-MA" : "en-MA");
+  try { return new Intl.NumberFormat(locale, {style:"currency",currency:price.currency}).format(price.amount); }
+  catch (_) { return String(price.amount) + " " + price.currency; }
+}
+function saveGoGymCart() { localStorage.setItem("gogym-cart", JSON.stringify(goGymCart)); renderGoGymCart(); }
+function addGoGymCartItem(product) {
+  const found = goGymCart.find(item => item.product.id === product.id);
+  if (found) found.quantity += 1; else goGymCart.push({product,quantity:1});
+  saveGoGymCart();
+}
+function changeGoGymCartQuantity(id, delta) {
+  const item = goGymCart.find(entry => entry.product.id === id);
+  if (!item) return;
+  item.quantity += delta;
+  if (item.quantity <= 0) goGymCart = goGymCart.filter(entry => entry.product.id !== id);
+  saveGoGymCart();
+}
+function removeGoGymCartItem(id) { goGymCart = goGymCart.filter(item => item.product.id !== id); saveGoGymCart(); }
+
+function renderGoGymCart() {
+  const lang=getStoreLanguage(), t=storeTranslations[lang];
+  const container=document.getElementById("cartItems"), count=document.getElementById("cartCount"), totalNode=document.getElementById("cartTotal");
+  if (!container || !count || !totalNode) return;
+  count.textContent=String(goGymCart.reduce((sum,item)=>sum+item.quantity,0));
+  container.replaceChildren();
+  if (!goGymCart.length) {
+    container.appendChild(createStoreElement("p","cart-empty",t.cartEmpty));
+    totalNode.textContent=formatStorePrice({price_mad:0},lang);
+    return;
+  }
+  let total=0, currency="MAD";
+  goGymCart.forEach(item=>{
+    const p=item.product, price=getStorePrice(p,lang); total+=price.amount*item.quantity; currency=price.currency;
+    const row=createStoreElement("div","cart-item"), details=createStoreElement("div",""), actions=createStoreElement("div","cart-item-actions");
+    details.appendChild(createStoreElement("h3","",p["name_"+lang]||p.name_ar||""));
+    details.appendChild(createStoreElement("div","cart-item-price",formatStorePrice(p,lang)));
+    const minus=createStoreElement("button","","−"), qty=createStoreElement("span","",String(item.quantity)), plus=createStoreElement("button","","+"), remove=createStoreElement("button","","×");
+    [minus,plus,remove].forEach(button=>button.type="button");
+    minus.setAttribute("aria-label","Decrease quantity"); plus.setAttribute("aria-label","Increase quantity"); remove.setAttribute("aria-label",t.remove);
+    minus.addEventListener("click",()=>changeGoGymCartQuantity(p.id,-1));
+    plus.addEventListener("click",()=>changeGoGymCartQuantity(p.id,1));
+    remove.addEventListener("click",()=>removeGoGymCartItem(p.id));
+    actions.append(minus,qty,plus,remove); row.append(details,actions); container.appendChild(row);
+  });
+  const locale=lang==="ar"?"ar-MA":(lang==="fr"?"fr-MA":"en-MA");
+  try { totalNode.textContent=new Intl.NumberFormat(locale,{style:"currency",currency}).format(total); }
+  catch (_) { totalNode.textContent=String(total)+" "+currency; }
+}
+function setupGoGymCart() {
+  const open=document.getElementById("openCartButton"), close=document.getElementById("closeCartButton"), dialog=document.getElementById("cartDialog");
+  if (!open || !close || !dialog) return;
+  open.addEventListener("click",()=>{renderGoGymCart();if(typeof dialog.showModal==="function")dialog.showModal();});
+  close.addEventListener("click",()=>dialog.close());
+  dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
+  renderGoGymCart();
 }
 
 function renderGoGymProducts(products, categories) {
@@ -1341,9 +1444,10 @@ function renderGoGymProducts(products, categories) {
     }
     info.appendChild(createStoreElement("div", "product-price", formattedPrice));
 
-    const contactLink = createStoreElement("a", "product-order", t.contact);
-    contactLink.href = "#contact";
-    info.appendChild(contactLink);
+    const addButton = createStoreElement("button", "product-add-cart", t.addToCart);
+    addButton.type = "button";
+    addButton.addEventListener("click", () => addGoGymCartItem(product));
+    info.appendChild(addButton);
 
     card.appendChild(imageWrap);
     card.appendChild(info);
@@ -1380,6 +1484,8 @@ async function loadGoGymStore() {
 
   renderGoGymProducts(productsResult.data || [], categoriesResult.data || []);
 }
+
+setupGoGymCart();
 
 // GO GYM BLOG SYSTEM
 
