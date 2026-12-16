@@ -378,6 +378,20 @@
   background: #e85f00;
 }
 
+.store-message {
+  text-align: center;
+  color: #777;
+  margin: 12px 0 25px;
+  min-height: 28px;
+}
+.product-category {
+  display: inline-block;
+  color: #ff6b00;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 7px;
+}
+
 @media (max-width: 800px) {
   .store-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -798,67 +812,13 @@
 <!-- GO GYM STORE -->
 <section class="section store-section" id="store">
   <div class="container">
-
     <div class="section-title">
       <span>GO GYM STORE</span>
-<h2 id="storeTitle" data-i18n="storeTitle">متجر GoGym الرياضي</h2>
+      <h2 id="storeTitle" data-i18n="storeTitle">متجر GoGym الرياضي</h2>
     </div>
-
-    <p class="store-intro" id="storeDescription">
-      اكتشف منتجات رياضية تساعدك على تحقيق أهدافك.
-    </p>
-
-    <div class="store-grid">
-
-      <article class="product-card">
-        <div class="product-image">
-          <img
-            src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=85"
-            alt="معدات رياضية"
-            loading="lazy"
-          >
-        </div>
-        <div class="product-info">
-          <h3 id="product1Title">معدات التدريب</h3>
-          <p id="product1Description">معدات مناسبة للتمارين المنزلية واللياقة.</p>
-          <div class="product-price">199 درهم</div>
-          <a class="product-order" href="#contact" id="product1Button">اطلب الآن</a>
-        </div>
-      </article>
-
-      <article class="product-card">
-        <div class="product-image">
-          <img
-            src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=85"
-            alt="أوزان رياضية"
-            loading="lazy"
-          >
-        </div>
-        <div class="product-info">
-          <h3 id="product2Title">أوزان رياضية</h3>
-          <p id="product2Description">أوزان لتقوية العضلات وتحسين الأداء.</p>
-          <div class="product-price">299 درهم</div>
-          <a class="product-order" href="#contact" id="product2Button">اطلب الآن</a>
-        </div>
-      </article>
-
-      <article class="product-card">
-        <div class="product-image">
-          <img
-            src="https://images.unsplash.com/photo-1546483875-ad9014c88eba?auto=format&fit=crop&w=800&q=85"
-            alt="إكسسوارات رياضية"
-            loading="lazy"
-          >
-        </div>
-        <div class="product-info">
-          <h3 id="product3Title">إكسسوارات رياضية</h3>
-          <p id="product3Description">إكسسوارات مفيدة لتمارينك اليومية.</p>
-          <div class="product-price">149 درهم</div>
-          <a class="product-order" href="#contact" id="product3Button">اطلب الآن</a>
-        </div>
-      </article>
-
-    </div>
+    <p class="store-intro" id="storeDescription">اكتشف منتجات رياضية تساعدك على تحقيق أهدافك.</p>
+    <p id="storeMessage" class="store-message" role="status" aria-live="polite">جاري تحميل المنتجات...</p>
+    <div class="store-grid" id="storeGrid"></div>
   </div>
 </section>
 
@@ -1196,6 +1156,9 @@ function changeLanguage(language) {
   if (typeof loadGoGymBlog === "function") {
     loadGoGymBlog();
   }
+  if (typeof loadGoGymStore === "function") {
+    loadGoGymStore();
+  }
 }
 
 if (languageSelect) {
@@ -1258,6 +1221,156 @@ if (languageSelect) {
     SUPABASE_URL,
     SUPABASE_ANON_KEY
   );
+
+// GO GYM STORE SYSTEM
+
+const storeTranslations = {
+  ar: {
+    loading: "جاري تحميل المنتجات...",
+    empty: "لا توجد منتجات متاحة حالياً. سنضيف المنتجات قريباً.",
+    error: "تعذر تحميل المنتجات حالياً. يرجى المحاولة لاحقاً.",
+    contact: "تواصل للطلب"
+  },
+  fr: {
+    loading: "Chargement des produits...",
+    empty: "Aucun produit disponible pour le moment. De nouveaux produits arrivent bientôt.",
+    error: "Impossible de charger les produits. Veuillez réessayer plus tard.",
+    contact: "Nous contacter"
+  },
+  en: {
+    loading: "Loading products...",
+    empty: "No products are available yet. New products are coming soon.",
+    error: "Could not load products right now. Please try again later.",
+    contact: "Contact to order"
+  }
+};
+
+function getStoreLanguage() {
+  const lang = localStorage.getItem("gogym-language") || "ar";
+  return ["ar", "fr", "en"].includes(lang) ? lang : "ar";
+}
+
+function createStoreElement(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined && text !== null) element.textContent = text;
+  return element;
+}
+
+function renderGoGymProducts(products, categories) {
+  const lang = getStoreLanguage();
+  const t = storeTranslations[lang];
+  const grid = document.getElementById("storeGrid");
+  const message = document.getElementById("storeMessage");
+  if (!grid || !message) return;
+
+  grid.replaceChildren();
+  message.textContent = "";
+
+  if (!products.length) {
+    message.textContent = t.empty;
+    return;
+  }
+
+  const categoryMap = new Map((categories || []).map(category => [category.id, category]));
+  const locale = lang === "ar" ? "ar-MA" : (lang === "fr" ? "fr-MA" : "en-MA");
+
+  products.forEach(product => {
+    const card = createStoreElement("article", "product-card");
+    const imageWrap = createStoreElement("div", "product-image");
+    const imageUrl = Array.isArray(product.image_urls) ? product.image_urls[0] : "";
+
+    if (imageUrl) {
+      try {
+        const parsedUrl = new URL(imageUrl);
+        if (["https:", "http:"].includes(parsedUrl.protocol)) {
+          const image = document.createElement("img");
+          image.src = parsedUrl.href;
+          image.alt = product["name_" + lang] || product.name_ar || "GoGym product";
+          image.loading = "lazy";
+          imageWrap.appendChild(image);
+        }
+      } catch (_) {}
+    }
+
+    if (!imageWrap.childElementCount) {
+      imageWrap.textContent = "🏅";
+      imageWrap.style.display = "grid";
+      imageWrap.style.placeItems = "center";
+      imageWrap.style.fontSize = "54px";
+    }
+
+    const info = createStoreElement("div", "product-info");
+    const category = categoryMap.get(product.category_id);
+    if (category) {
+      info.appendChild(createStoreElement(
+        "span",
+        "product-category",
+        category["name_" + lang] || category.name_ar || ""
+      ));
+    }
+
+    info.appendChild(createStoreElement(
+      "h3",
+      "",
+      product["name_" + lang] || product.name_ar || ""
+    ));
+    info.appendChild(createStoreElement(
+      "p",
+      "",
+      product["description_" + lang] || product.description_ar || ""
+    ));
+
+    let formattedPrice = "";
+    try {
+      formattedPrice = new Intl.NumberFormat(locale, {
+        style: "currency",
+        currency: product.currency || "MAD"
+      }).format(Number(product.price));
+    } catch (_) {
+      formattedPrice = String(product.price) + " " + (product.currency || "MAD");
+    }
+    info.appendChild(createStoreElement("div", "product-price", formattedPrice));
+
+    const contactLink = createStoreElement("a", "product-order", t.contact);
+    contactLink.href = "#contact";
+    info.appendChild(contactLink);
+
+    card.appendChild(imageWrap);
+    card.appendChild(info);
+    grid.appendChild(card);
+  });
+}
+
+async function loadGoGymStore() {
+  const grid = document.getElementById("storeGrid");
+  const message = document.getElementById("storeMessage");
+  if (!grid || !message || typeof gogymClient === "undefined") return;
+
+  const lang = getStoreLanguage();
+  message.textContent = storeTranslations[lang].loading;
+
+  const [productsResult, categoriesResult] = await Promise.all([
+    gogymClient
+      .from("store_products")
+      .select("id, category_id, name_ar, name_fr, name_en, description_ar, description_fr, description_en, image_urls, price, currency")
+      .eq("is_active", true)
+      .eq("stock_status", "available")
+      .order("created_at", { ascending: false }),
+    gogymClient
+      .from("store_categories")
+      .select("id, name_ar, name_fr, name_en")
+      .eq("is_active", true)
+  ]);
+
+  if (productsResult.error || categoriesResult.error) {
+    console.error("GoGym store error:", productsResult.error || categoriesResult.error);
+    message.textContent = storeTranslations[getStoreLanguage()].error;
+    return;
+  }
+
+  renderGoGymProducts(productsResult.data || [], categoriesResult.data || []);
+}
 
 // GO GYM BLOG SYSTEM
 
@@ -1543,7 +1656,8 @@ if (closeArticleDialog && articleDialog) {
   });
 }
 
-// Start the blog
+// Start the store and blog
+loadGoGymStore();
 loadGoGymBlog();
 
   async function testSupabaseConnection() {
