@@ -1902,19 +1902,6 @@ if (closeArticleDialog && articleDialog) {
 loadGoGymStore();
 loadGoGymBlog();
 
-  async function testSupabaseConnection() {
-    const { data, error } = await gogymClient
-      .from("test_connection")
-      .select("*");
-
-    if (error) {
-      console.error(error.message);
-    } else {
-      console.log("GoGym connected successfully!", data);
-    }
-  }
-
-  testSupabaseConnection();
 </script>
 </body>
 </html>
