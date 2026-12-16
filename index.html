@@ -866,6 +866,7 @@
           <option value="express" data-shipping-option="express">شحن سريع</option>
         </select>
         <p class="cart-note" data-checkout-privacy>سنستخدم بياناتك لإعداد طلبك والتواصل معك بشأن التوصيل. لا تُدخل بيانات الدفع هنا.</p>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGy1UzcNkjQ9eoNU" data-theme="light"></div>
         <label class="checkout-consent"><input id="checkoutPrivacyConsent" name="privacyConsent" type="checkbox" required><span data-checkout-consent>أوافق على استخدام بياناتي لمعالجة طلب الشراء وفق إشعار الخصوصية.</span></label>
         <p id="checkoutNotice" class="cart-note" role="status" aria-live="polite">هذه معاينة فقط؛ لن يتم حفظ بياناتك أو إرسال طلب حقيقي حالياً.</p>
         <button class="product-add-cart" type="submit" data-checkout-label="submit">مراجعة البيانات (تجريبي)</button>
@@ -1268,6 +1269,7 @@ if (languageSelect) {
     const savedLanguage = localStorage.getItem("gogym-language") || "ar";
     changeLanguage(savedLanguage);
   </script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
@@ -1294,7 +1296,8 @@ const storeTranslations = {
     checkoutAddress: "عنوان التوصيل بالتفصيل", checkoutShipping: "طريقة الشحن", standard: "شحن عادي", express: "شحن سريع",
     privacyNotice: "سنستخدم بياناتك لإعداد طلبك والتواصل معك بشأن التوصيل. لا تُدخل بيانات الدفع هنا.", privacyConsent: "أوافق على استخدام بياناتي لمعالجة طلب الشراء وفق إشعار الخصوصية.",
     checkoutNotice: "هذه معاينة فقط؛ لن يتم حفظ بياناتك أو إرسال طلب حقيقي حالياً.", checkoutSubmit: "مراجعة البيانات (تجريبي)",
-    checkoutReview: "تم التحقق من الحقول شكلياً. لم يتم حفظ البيانات أو إرسال الطلب لأن الدفع والتوصيل لم يتم تفعيلهما بعد."
+    checkoutReview: "تم التحقق من الحقول شكلياً. لم يتم حفظ البيانات أو إرسال الطلب لأن الدفع والتوصيل لم يتم تفعيلهما بعد.",
+    turnstileRequired: "يرجى إكمال التحقق الأمني أولاً.", turnstileChecking: "جارٍ التحقق الأمني...", turnstileSuccess: "نجح التحقق الأمني. هذه معاينة فقط؛ لم يتم حفظ بياناتك أو إرسال طلب.", turnstileFailed: "تعذر إتمام التحقق الأمني. يرجى المحاولة مجدداً."
   },
   fr: {
     loading: "Chargement des produits...",
@@ -1307,7 +1310,8 @@ const storeTranslations = {
     checkoutAddress: "Adresse de livraison détaillée", checkoutShipping: "Mode de livraison", standard: "Livraison standard", express: "Livraison express",
     privacyNotice: "Vos données serviront à préparer votre commande et à vous contacter au sujet de la livraison. Ne saisissez aucune donnée de paiement ici.", privacyConsent: "J’accepte l’utilisation de mes données pour traiter ma commande conformément à l’avis de confidentialité.",
     checkoutNotice: "Aperçu uniquement : vos données ne seront pas enregistrées et aucune commande réelle ne sera envoyée.", checkoutSubmit: "Vérifier les informations (test)",
-    checkoutReview: "Les champs semblent valides. Aucune donnée n'a été enregistrée et aucune commande n'a été envoyée : paiement et livraison ne sont pas encore activés."
+    checkoutReview: "Les champs semblent valides. Aucune donnée n'a été enregistrée et aucune commande n'a été envoyée : paiement et livraison ne sont pas encore activés.",
+    turnstileRequired: "Veuillez d’abord terminer la vérification de sécurité.", turnstileChecking: "Vérification de sécurité...", turnstileSuccess: "Vérification réussie. Aperçu uniquement : aucune donnée ni commande n’a été enregistrée.", turnstileFailed: "La vérification a échoué. Veuillez réessayer."
   },
   en: {
     loading: "Loading products...",
@@ -1320,7 +1324,8 @@ const storeTranslations = {
     checkoutAddress: "Full delivery address", checkoutShipping: "Shipping method", standard: "Standard shipping", express: "Express shipping",
     privacyNotice: "Your details will be used to prepare your order and contact you about delivery. Do not enter payment details here.", privacyConsent: "I agree to the use of my details to process this purchase in accordance with the privacy notice.",
     checkoutNotice: "Preview only: your details will not be saved and no real order will be submitted.", checkoutSubmit: "Review details (test)",
-    checkoutReview: "The fields look valid. No details were saved and no order was submitted because payment and delivery are not active yet."
+    checkoutReview: "The fields look valid. No details were saved and no order was submitted because payment and delivery are not active yet.",
+    turnstileRequired: "Please complete the security check first.", turnstileChecking: "Checking security...", turnstileSuccess: "Security check passed. Preview only: no details or order were saved.", turnstileFailed: "Security verification failed. Please try again."
   }
 };
 
@@ -1437,10 +1442,30 @@ function setupGoGymCart() {
     });
     closeCheckout.addEventListener("click",()=>checkout.close());
     checkout.addEventListener("click",event=>{if(event.target===checkout)checkout.close();});
-    form.addEventListener("submit",event=>{
+    form.addEventListener("submit",async event=>{
       event.preventDefault();
       const notice=document.getElementById("checkoutNotice");
-      if(notice) notice.textContent=storeTranslations[getStoreLanguage()].checkoutReview;
+      const t=storeTranslations[getStoreLanguage()];
+      const tokenField=form.querySelector('[name="cf-turnstile-response"]');
+      const token=tokenField ? tokenField.value : "";
+      if(!token) { if(notice) notice.textContent=t.turnstileRequired; return; }
+      const submitButton=form.querySelector('button[type="submit"]');
+      if(submitButton) submitButton.disabled=true;
+      if(notice) notice.textContent=t.turnstileChecking;
+      try {
+        const response=await fetch(SUPABASE_URL+"/functions/v1/verify-turnstile",{
+          method:"POST",
+          headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY},
+          body:JSON.stringify({token})
+        });
+        const result=await response.json();
+        if(!response.ok || result.verified!==true) throw new Error(result.message || "Verification failed");
+        if(notice) { notice.textContent=t.turnstileSuccess; notice.dataset.reviewed="true"; }
+        if(window.turnstile) window.turnstile.reset();
+      } catch(error) {
+        if(notice) notice.textContent=t.turnstileFailed;
+        if(window.turnstile) window.turnstile.reset();
+      } finally { if(submitButton) submitButton.disabled=false; }
     });
   }
   updateGoGymCheckoutLanguage();
