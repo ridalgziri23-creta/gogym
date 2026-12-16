@@ -865,6 +865,8 @@
           <option value="standard" data-shipping-option="standard">شحن عادي</option>
           <option value="express" data-shipping-option="express">شحن سريع</option>
         </select>
+        <p class="cart-note" data-checkout-privacy>سنستخدم بياناتك لإعداد طلبك والتواصل معك بشأن التوصيل. لا تُدخل بيانات الدفع هنا.</p>
+        <label class="checkout-consent"><input id="checkoutPrivacyConsent" name="privacyConsent" type="checkbox" required><span data-checkout-consent>أوافق على استخدام بياناتي لمعالجة طلب الشراء وفق إشعار الخصوصية.</span></label>
         <p id="checkoutNotice" class="cart-note" role="status" aria-live="polite">هذه معاينة فقط؛ لن يتم حفظ بياناتك أو إرسال طلب حقيقي حالياً.</p>
         <button class="product-add-cart" type="submit" data-checkout-label="submit">مراجعة البيانات (تجريبي)</button>
       </form>
@@ -1290,6 +1292,7 @@ const storeTranslations = {
     cartNote: "الدفع الإلكتروني غير مفعل حالياً. لن يتم إرسال أي طلب الآن.", checkoutButton: "متابعة إلى إتمام الطلب", remove: "حذف",
     checkoutTitle: "إتمام الطلب", checkoutName: "الاسم الكامل", checkoutEmail: "البريد الإلكتروني", checkoutPhone: "رقم الهاتف", checkoutCity: "المدينة",
     checkoutAddress: "عنوان التوصيل بالتفصيل", checkoutShipping: "طريقة الشحن", standard: "شحن عادي", express: "شحن سريع",
+    privacyNotice: "سنستخدم بياناتك لإعداد طلبك والتواصل معك بشأن التوصيل. لا تُدخل بيانات الدفع هنا.", privacyConsent: "أوافق على استخدام بياناتي لمعالجة طلب الشراء وفق إشعار الخصوصية.",
     checkoutNotice: "هذه معاينة فقط؛ لن يتم حفظ بياناتك أو إرسال طلب حقيقي حالياً.", checkoutSubmit: "مراجعة البيانات (تجريبي)",
     checkoutReview: "تم التحقق من الحقول شكلياً. لم يتم حفظ البيانات أو إرسال الطلب لأن الدفع والتوصيل لم يتم تفعيلهما بعد."
   },
@@ -1302,6 +1305,7 @@ const storeTranslations = {
     cartNote: "Le paiement en ligne n'est pas activé. Aucune commande ne sera envoyée.", checkoutButton: "Continuer vers la commande", remove: "Supprimer",
     checkoutTitle: "Finaliser la commande", checkoutName: "Nom complet", checkoutEmail: "Adresse e-mail", checkoutPhone: "Téléphone", checkoutCity: "Ville",
     checkoutAddress: "Adresse de livraison détaillée", checkoutShipping: "Mode de livraison", standard: "Livraison standard", express: "Livraison express",
+    privacyNotice: "Vos données serviront à préparer votre commande et à vous contacter au sujet de la livraison. Ne saisissez aucune donnée de paiement ici.", privacyConsent: "J’accepte l’utilisation de mes données pour traiter ma commande conformément à l’avis de confidentialité.",
     checkoutNotice: "Aperçu uniquement : vos données ne seront pas enregistrées et aucune commande réelle ne sera envoyée.", checkoutSubmit: "Vérifier les informations (test)",
     checkoutReview: "Les champs semblent valides. Aucune donnée n'a été enregistrée et aucune commande n'a été envoyée : paiement et livraison ne sont pas encore activés."
   },
@@ -1314,6 +1318,7 @@ const storeTranslations = {
     cartNote: "Online payment is not enabled. No order will be submitted.", checkoutButton: "Continue to checkout", remove: "Remove",
     checkoutTitle: "Checkout", checkoutName: "Full name", checkoutEmail: "Email address", checkoutPhone: "Phone number", checkoutCity: "City",
     checkoutAddress: "Full delivery address", checkoutShipping: "Shipping method", standard: "Standard shipping", express: "Express shipping",
+    privacyNotice: "Your details will be used to prepare your order and contact you about delivery. Do not enter payment details here.", privacyConsent: "I agree to the use of my details to process this purchase in accordance with the privacy notice.",
     checkoutNotice: "Preview only: your details will not be saved and no real order will be submitted.", checkoutSubmit: "Review details (test)",
     checkoutReview: "The fields look valid. No details were saved and no order was submitted because payment and delivery are not active yet."
   }
@@ -1406,6 +1411,10 @@ function updateGoGymCheckoutLanguage() {
     const key=el.getAttribute("data-shipping-option");
     if(t[key]) el.textContent=t[key];
   });
+  const privacyNotice=document.querySelector("[data-checkout-privacy]");
+  if(privacyNotice) privacyNotice.textContent=t.privacyNotice;
+  const privacyConsent=document.querySelector("[data-checkout-consent]");
+  if(privacyConsent) privacyConsent.textContent=t.privacyConsent;
   const notice=document.getElementById("checkoutNotice");
   if(notice && !notice.dataset.reviewed) notice.textContent=t.checkoutNotice;
 }
