@@ -1278,7 +1278,7 @@ function renderGoGymProducts(products, categories) {
   products.forEach(product => {
     const card = createStoreElement("article", "product-card");
     const imageWrap = createStoreElement("div", "product-image");
-    const imageUrl = Array.isArray(product.image_urls) ? product.image_urls[0] : "";
+    const imageUrl = product.image_url || (Array.isArray(product.gallery_urls) ? product.gallery_urls[0] : "");
 
     if (imageUrl) {
       try {
@@ -1321,14 +1321,23 @@ function renderGoGymProducts(products, categories) {
       product["description_" + lang] || product.description_ar || ""
     ));
 
+    let amount = Number(product.price_mad);
+    let currency = "MAD";
+    if (lang === "fr" && product.price_eur !== null && product.price_eur !== undefined) {
+      amount = Number(product.price_eur);
+      currency = "EUR";
+    } else if (lang === "en" && product.price_usd !== null && product.price_usd !== undefined) {
+      amount = Number(product.price_usd);
+      currency = "USD";
+    }
     let formattedPrice = "";
     try {
       formattedPrice = new Intl.NumberFormat(locale, {
         style: "currency",
-        currency: product.currency || "MAD"
-      }).format(Number(product.price));
+        currency
+      }).format(amount);
     } catch (_) {
-      formattedPrice = String(product.price) + " " + (product.currency || "MAD");
+      formattedPrice = String(amount) + " " + currency;
     }
     info.appendChild(createStoreElement("div", "product-price", formattedPrice));
 
@@ -1353,8 +1362,8 @@ async function loadGoGymStore() {
   const [productsResult, categoriesResult] = await Promise.all([
     gogymClient
       .from("store_products")
-      .select("id, category_id, name_ar, name_fr, name_en, description_ar, description_fr, description_en, image_urls, price, currency")
-      .eq("is_active", true)
+      .select("id, category_id, name_ar, name_fr, name_en, description_ar, description_fr, description_en, image_url, gallery_urls, price_mad, price_eur, price_usd, stock_status, is_published")
+      .eq("is_published", true)
       .eq("stock_status", "available")
       .order("created_at", { ascending: false }),
     gogymClient
