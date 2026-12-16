@@ -1359,7 +1359,14 @@ function formatStorePrice(product, lang) {
   try { return new Intl.NumberFormat(locale, {style:"currency",currency:price.currency}).format(price.amount); }
   catch (_) { return String(price.amount) + " " + price.currency; }
 }
-function saveGoGymCart() { localStorage.setItem("gogym-cart", JSON.stringify(goGymCart)); renderGoGymCart(); }
+function saveGoGymCart() {
+  try {
+    localStorage.setItem("gogym-cart", JSON.stringify(goGymCart));
+  } catch (error) {
+    console.warn("GoGym cart could not be saved in this browser:", error);
+  }
+  renderGoGymCart();
+}
 function addGoGymCartItem(product) {
   const found = goGymCart.find(item => item.product.id === product.id);
   if (found) found.quantity += 1; else goGymCart.push({product,quantity:1});
@@ -1558,7 +1565,15 @@ function renderGoGymProducts(products, categories) {
 
     const addButton = createStoreElement("button", "product-add-cart", t.addToCart);
     addButton.type = "button";
-    addButton.addEventListener("click", () => addGoGymCartItem(product));
+    addButton.addEventListener("click", () => {
+      try {
+        addGoGymCartItem(product);
+        const count = document.getElementById("cartCount");
+        if (count) count.setAttribute("aria-live", "polite");
+      } catch (error) {
+        console.error("GoGym add-to-cart error:", error);
+      }
+    });
     info.appendChild(addButton);
 
     card.appendChild(imageWrap);
