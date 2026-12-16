@@ -852,6 +852,8 @@
       <form id="checkoutForm" class="checkout-form">
         <label for="checkoutName" data-checkout-label="name">الاسم الكامل</label>
         <input id="checkoutName" name="name" type="text" autocomplete="name" required>
+        <label for="checkoutEmail" data-checkout-label="email">البريد الإلكتروني</label>
+        <input id="checkoutEmail" name="email" type="email" autocomplete="email" required>
         <label for="checkoutPhone" data-checkout-label="phone">رقم الهاتف</label>
         <input id="checkoutPhone" name="phone" type="tel" autocomplete="tel" required>
         <label for="checkoutCity" data-checkout-label="city">المدينة</label>
@@ -1286,7 +1288,7 @@ const storeTranslations = {
     contact: "تواصل للطلب", addToCart: "أضف إلى السلة", cartButton: "سلة المشتريات",
     cartTitle: "سلة المشتريات", cartTotal: "المجموع", cartEmpty: "سلتك فارغة حالياً.",
     cartNote: "الدفع الإلكتروني غير مفعل حالياً. لن يتم إرسال أي طلب الآن.", checkoutButton: "متابعة إلى إتمام الطلب", remove: "حذف",
-    checkoutTitle: "إتمام الطلب", checkoutName: "الاسم الكامل", checkoutPhone: "رقم الهاتف", checkoutCity: "المدينة",
+    checkoutTitle: "إتمام الطلب", checkoutName: "الاسم الكامل", checkoutEmail: "البريد الإلكتروني", checkoutPhone: "رقم الهاتف", checkoutCity: "المدينة",
     checkoutAddress: "عنوان التوصيل بالتفصيل", checkoutShipping: "طريقة الشحن", standard: "شحن عادي", express: "شحن سريع",
     checkoutNotice: "هذه معاينة فقط؛ لن يتم حفظ بياناتك أو إرسال طلب حقيقي حالياً.", checkoutSubmit: "مراجعة البيانات (تجريبي)",
     checkoutReview: "تم التحقق من الحقول شكلياً. لم يتم حفظ البيانات أو إرسال الطلب لأن الدفع والتوصيل لم يتم تفعيلهما بعد."
@@ -1298,7 +1300,7 @@ const storeTranslations = {
     contact: "Nous contacter", addToCart: "Ajouter au panier", cartButton: "Panier",
     cartTitle: "Votre panier", cartTotal: "Total", cartEmpty: "Votre panier est vide.",
     cartNote: "Le paiement en ligne n'est pas activé. Aucune commande ne sera envoyée.", checkoutButton: "Continuer vers la commande", remove: "Supprimer",
-    checkoutTitle: "Finaliser la commande", checkoutName: "Nom complet", checkoutPhone: "Téléphone", checkoutCity: "Ville",
+    checkoutTitle: "Finaliser la commande", checkoutName: "Nom complet", checkoutEmail: "Adresse e-mail", checkoutPhone: "Téléphone", checkoutCity: "Ville",
     checkoutAddress: "Adresse de livraison détaillée", checkoutShipping: "Mode de livraison", standard: "Livraison standard", express: "Livraison express",
     checkoutNotice: "Aperçu uniquement : vos données ne seront pas enregistrées et aucune commande réelle ne sera envoyée.", checkoutSubmit: "Vérifier les informations (test)",
     checkoutReview: "Les champs semblent valides. Aucune donnée n'a été enregistrée et aucune commande n'a été envoyée : paiement et livraison ne sont pas encore activés."
@@ -1310,7 +1312,7 @@ const storeTranslations = {
     contact: "Contact to order", addToCart: "Add to cart", cartButton: "Shopping cart",
     cartTitle: "Your cart", cartTotal: "Total", cartEmpty: "Your cart is currently empty.",
     cartNote: "Online payment is not enabled. No order will be submitted.", checkoutButton: "Continue to checkout", remove: "Remove",
-    checkoutTitle: "Checkout", checkoutName: "Full name", checkoutPhone: "Phone number", checkoutCity: "City",
+    checkoutTitle: "Checkout", checkoutName: "Full name", checkoutEmail: "Email address", checkoutPhone: "Phone number", checkoutCity: "City",
     checkoutAddress: "Full delivery address", checkoutShipping: "Shipping method", standard: "Standard shipping", express: "Express shipping",
     checkoutNotice: "Preview only: your details will not be saved and no real order will be submitted.", checkoutSubmit: "Review details (test)",
     checkoutReview: "The fields look valid. No details were saved and no order was submitted because payment and delivery are not active yet."
@@ -1397,7 +1399,7 @@ function updateGoGymCheckoutLanguage() {
   if(title) title.textContent=t.checkoutTitle;
   document.querySelectorAll("[data-checkout-label]").forEach(el=>{
     const key=el.getAttribute("data-checkout-label");
-    const value={name:"checkoutName",phone:"checkoutPhone",city:"checkoutCity",address:"checkoutAddress",shipping:"checkoutShipping",submit:"checkoutSubmit"}[key];
+    const value={name:"checkoutName",email:"checkoutEmail",phone:"checkoutPhone",city:"checkoutCity",address:"checkoutAddress",shipping:"checkoutShipping",submit:"checkoutSubmit"}[key];
     if(value && t[value]) el.textContent=t[value];
   });
   document.querySelectorAll("[data-shipping-option]").forEach(el=>{
