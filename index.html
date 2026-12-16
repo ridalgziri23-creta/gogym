@@ -1212,7 +1212,9 @@ function changeLanguage(language) {
   if (typeof loadGoGymStore === "function") {
     loadGoGymStore();
   }
-  if (typeof renderGoGymCart === "function") {
+  if (typeof updateGoGymCartLanguage === "function") {
+    updateGoGymCartLanguage();
+  } else if (typeof renderGoGymCart === "function") {
     renderGoGymCart();
   }
   if (typeof updateGoGymCheckoutLanguage === "function") {
@@ -1380,6 +1382,20 @@ function changeGoGymCartQuantity(id, delta) {
   saveGoGymCart();
 }
 function removeGoGymCartItem(id) { goGymCart = goGymCart.filter(item => item.product.id !== id); saveGoGymCart(); }
+
+function updateGoGymCartLanguage() {
+  const lang = getStoreLanguage();
+  const t = storeTranslations[lang];
+  document.querySelectorAll("[data-store-text]").forEach(element => {
+    const key = element.getAttribute("data-store-text");
+    if (t[key] !== undefined) element.textContent = t[key];
+  });
+  const closeButton = document.getElementById("closeCartButton");
+  if (closeButton) {
+    closeButton.setAttribute("aria-label", lang === "ar" ? "إغلاق السلة" : (lang === "fr" ? "Fermer le panier" : "Close cart"));
+  }
+  renderGoGymCart();
+}
 
 function renderGoGymCart() {
   const lang=getStoreLanguage(), t=storeTranslations[lang];
