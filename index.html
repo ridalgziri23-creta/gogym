@@ -1294,13 +1294,13 @@ const storeTranslations = {
     error: "تعذر تحميل المنتجات حالياً. يرجى المحاولة لاحقاً.",
     contact: "تواصل للطلب", addToCart: "أضف إلى السلة", cartButton: "سلة المشتريات",
     cartTitle: "سلة المشتريات", cartTotal: "المجموع", cartEmpty: "سلتك فارغة حالياً.",
-    cartNote: "الدفع الإلكتروني غير مفعل حالياً. لن يتم إرسال أي طلب الآن.", checkoutButton: "متابعة إلى إتمام الطلب", remove: "حذف",
+    cartNote: "سيتم حفظ طلبك دون دفع إلكتروني. سنتواصل معك لتأكيد التوصيل وتكلفته.", checkoutButton: "متابعة إلى إتمام الطلب", remove: "حذف",
     checkoutTitle: "إتمام الطلب", checkoutName: "الاسم الكامل", checkoutEmail: "البريد الإلكتروني", checkoutPhone: "رقم الهاتف", checkoutCity: "المدينة",
     checkoutAddress: "عنوان التوصيل بالتفصيل", checkoutShipping: "طريقة الشحن", standard: "شحن عادي", express: "شحن سريع",
     privacyNotice: "سنستخدم بياناتك لإعداد طلبك والتواصل معك بشأن التوصيل. لا تُدخل بيانات الدفع هنا.", privacyConsent: "أوافق على استخدام بياناتي لمعالجة طلب الشراء وفق إشعار الخصوصية.",
-    checkoutNotice: "هذه معاينة فقط؛ لن يتم حفظ بياناتك أو إرسال طلب حقيقي حالياً.", checkoutSubmit: "مراجعة البيانات (تجريبي)",
-    checkoutReview: "تم التحقق من الحقول شكلياً. لم يتم حفظ البيانات أو إرسال الطلب لأن الدفع والتوصيل لم يتم تفعيلهما بعد.",
-    turnstileRequired: "يرجى إكمال التحقق الأمني أولاً.", turnstileChecking: "جارٍ التحقق الأمني...", turnstileSuccess: "نجح التحقق الأمني. هذه معاينة فقط؛ لم يتم حفظ بياناتك أو إرسال طلب.", turnstileFailed: "تعذر إتمام التحقق الأمني. يرجى المحاولة مجدداً."
+    checkoutNotice: "أدخل بياناتك لإرسال طلبك. لا تُدخل بيانات البطاقة البنكية.", checkoutSubmit: "إرسال الطلب",
+    checkoutReview: "تم حفظ طلبك بنجاح. سنتواصل معك لتأكيد التوصيل.",
+    turnstileRequired: "يرجى إكمال التحقق الأمني أولاً.", turnstileChecking: "جارٍ التحقق الأمني...", turnstileSuccess: "تم حفظ طلبك بنجاح.", turnstileFailed: "تعذر إتمام التحقق الأمني. يرجى المحاولة مجدداً."
   },
   fr: {
     loading: "Chargement des produits...",
@@ -1308,13 +1308,13 @@ const storeTranslations = {
     error: "Impossible de charger les produits. Veuillez réessayer plus tard.",
     contact: "Nous contacter", addToCart: "Ajouter au panier", cartButton: "Panier",
     cartTitle: "Votre panier", cartTotal: "Total", cartEmpty: "Votre panier est vide.",
-    cartNote: "Le paiement en ligne n'est pas activé. Aucune commande ne sera envoyée.", checkoutButton: "Continuer vers la commande", remove: "Supprimer",
+    cartNote: "Votre commande sera enregistrée sans paiement en ligne. Nous vous contacterons pour confirmer la livraison et son coût.", checkoutButton: "Continuer vers la commande", remove: "Supprimer",
     checkoutTitle: "Finaliser la commande", checkoutName: "Nom complet", checkoutEmail: "Adresse e-mail", checkoutPhone: "Téléphone", checkoutCity: "Ville",
     checkoutAddress: "Adresse de livraison détaillée", checkoutShipping: "Mode de livraison", standard: "Livraison standard", express: "Livraison express",
     privacyNotice: "Vos données serviront à préparer votre commande et à vous contacter au sujet de la livraison. Ne saisissez aucune donnée de paiement ici.", privacyConsent: "J’accepte l’utilisation de mes données pour traiter ma commande conformément à l’avis de confidentialité.",
-    checkoutNotice: "Aperçu uniquement : vos données ne seront pas enregistrées et aucune commande réelle ne sera envoyée.", checkoutSubmit: "Vérifier les informations (test)",
-    checkoutReview: "Les champs semblent valides. Aucune donnée n'a été enregistrée et aucune commande n'a été envoyée : paiement et livraison ne sont pas encore activés.",
-    turnstileRequired: "Veuillez d’abord terminer la vérification de sécurité.", turnstileChecking: "Vérification de sécurité...", turnstileSuccess: "Vérification réussie. Aperçu uniquement : aucune donnée ni commande n’a été enregistrée.", turnstileFailed: "La vérification a échoué. Veuillez réessayer."
+    checkoutNotice: "Saisissez vos coordonnées pour envoyer votre commande. Ne saisissez aucune donnée bancaire.", checkoutSubmit: "Envoyer la commande",
+    checkoutReview: "Votre commande a été enregistrée. Nous vous contacterons pour confirmer la livraison.",
+    turnstileRequired: "Veuillez d’abord terminer la vérification de sécurité.", turnstileChecking: "Vérification de sécurité...", turnstileSuccess: "Votre commande a bien été enregistrée.", turnstileFailed: "La vérification a échoué. Veuillez réessayer."
   },
   en: {
     loading: "Loading products...",
@@ -1322,13 +1322,13 @@ const storeTranslations = {
     error: "Could not load products right now. Please try again later.",
     contact: "Contact to order", addToCart: "Add to cart", cartButton: "Shopping cart",
     cartTitle: "Your cart", cartTotal: "Total", cartEmpty: "Your cart is currently empty.",
-    cartNote: "Online payment is not enabled. No order will be submitted.", checkoutButton: "Continue to checkout", remove: "Remove",
+    cartNote: "Your order will be saved without online payment. We will contact you to confirm delivery and its cost.", checkoutButton: "Continue to checkout", remove: "Remove",
     checkoutTitle: "Checkout", checkoutName: "Full name", checkoutEmail: "Email address", checkoutPhone: "Phone number", checkoutCity: "City",
     checkoutAddress: "Full delivery address", checkoutShipping: "Shipping method", standard: "Standard shipping", express: "Express shipping",
     privacyNotice: "Your details will be used to prepare your order and contact you about delivery. Do not enter payment details here.", privacyConsent: "I agree to the use of my details to process this purchase in accordance with the privacy notice.",
-    checkoutNotice: "Preview only: your details will not be saved and no real order will be submitted.", checkoutSubmit: "Review details (test)",
-    checkoutReview: "The fields look valid. No details were saved and no order was submitted because payment and delivery are not active yet.",
-    turnstileRequired: "Please complete the security check first.", turnstileChecking: "Checking security...", turnstileSuccess: "Security check passed. Preview only: no details or order were saved.", turnstileFailed: "Security verification failed. Please try again."
+    checkoutNotice: "Enter your details to submit your order. Do not enter any bank card details.", checkoutSubmit: "Submit order",
+    checkoutReview: "Your order has been saved. We will contact you to confirm delivery.",
+    turnstileRequired: "Please complete the security check first.", turnstileChecking: "Checking security...", turnstileSuccess: "Your order has been saved successfully.", turnstileFailed: "Security verification failed. Please try again."
   }
 };
 
@@ -1461,6 +1461,7 @@ function setupGoGymCart() {
     start.addEventListener("click",()=>{
       if(!goGymCart.length) return;
       dialog.close();
+      form.dataset.checkoutRequestId=crypto.randomUUID();
       updateGoGymCheckoutLanguage();
       if(typeof checkout.showModal==="function") checkout.showModal();
     });
@@ -1473,21 +1474,49 @@ function setupGoGymCart() {
       const tokenField=form.querySelector('[name="cf-turnstile-response"]');
       const token=tokenField ? tokenField.value : "";
       if(!token) { if(notice) notice.textContent=t.turnstileRequired; return; }
+      if(!goGymCart.length) return;
       const submitButton=form.querySelector('button[type="submit"]');
       if(submitButton) submitButton.disabled=true;
       if(notice) notice.textContent=t.turnstileChecking;
       try {
-        const response=await fetch(SUPABASE_URL+"/functions/v1/verify-turnstile",{
+        const lang=getStoreLanguage();
+        const currency=lang==="fr" && goGymCart.every(item=>item.product.price_eur!==null && item.product.price_eur!==undefined)
+          ? "EUR" : lang==="en" && goGymCart.every(item=>item.product.price_usd!==null && item.product.price_usd!==undefined)
+          ? "USD" : "MAD";
+        const checkoutRequestId=form.dataset.checkoutRequestId || crypto.randomUUID();
+        form.dataset.checkoutRequestId=checkoutRequestId;
+        const response=await fetch(SUPABASE_URL+"/functions/v1/create-order",{
           method:"POST",
           headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY},
-          body:JSON.stringify({token})
+          body:JSON.stringify({
+            name:form.elements.name.value,
+            email:form.elements.email.value,
+            phone:form.elements.phone.value,
+            city:form.elements.city.value,
+            address:form.elements.address.value,
+            shipping:form.elements.shipping.value,
+            currency,
+            items:goGymCart.map(item=>({id:item.product.id,quantity:item.quantity})),
+            checkoutRequestId,
+            turnstileToken:token
+          })
         });
         const result=await response.json();
-        if(!response.ok || result.verified!==true) throw new Error(result.message || "Verification failed");
-        if(notice) { notice.textContent=t.turnstileSuccess; notice.dataset.reviewed="true"; }
+        if(!response.ok || result.ok!==true) throw new Error(result.message || "Order submission failed");
+        if(notice) {
+          const lang=getStoreLanguage();
+          const label=lang==="ar" ? "رقم الطلب" : lang==="fr" ? "Numéro de commande" : "Order number";
+          notice.textContent=label+": "+result.orderNumber+" — "+t.turnstileSuccess;
+          notice.dataset.reviewed="true";
+        }
+        goGymCart=[];
+        saveGoGymCart();
+        form.reset();
+        delete form.dataset.checkoutRequestId;
         if(window.turnstile) window.turnstile.reset();
       } catch(error) {
-        if(notice) notice.textContent=t.turnstileFailed;
+        if(notice) notice.textContent=error && error.message && error.message!=="Failed to fetch"
+          ? error.message : t.turnstileFailed;
         if(window.turnstile) window.turnstile.reset();
       } finally { if(submitButton) submitButton.disabled=false; }
     });
